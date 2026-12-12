@@ -16,16 +16,18 @@ layout: default
   </div>
 
   <h2 class="band" id="projects">PROJECTS</h2>
-  <div class="cells">
+  <ol class="roll">
     {%- for item in site.data.projects %}
-    <a class="cell" href="{{ item.url }}">
-      {% include plate.html name=item.plate %}
-      <h3 class="cell__name">{{ item.name }}</h3>
-      <span class="cell__est">{{ item.est }}</span>
-      <p class="cell__say">{{ item.blurb }}</p>
-    </a>
+    <li class="roll__item">
+      <a class="roll__link" href="{{ item.url }}">
+        {% include plate.html name=item.plate %}
+        <span class="roll__when">{{ item.est }}</span>
+        <span class="roll__title">{{ item.name }}<span class="roll__say">{{ item.blurb }}</span></span>
+        <span class="roll__meta"><span>{{ item.est }}</span></span>
+      </a>
+    </li>
     {%- endfor %}
-  </div>
+  </ol>
 
   <h2 class="band" id="writing">WRITING</h2>
 
@@ -55,7 +57,7 @@ layout: default
   var sift = document.getElementById('sift');
   if (!sift) return;
   var chips = Array.prototype.slice.call(sift.querySelectorAll('button'));
-  var rows  = Array.prototype.slice.call(document.querySelectorAll('.roll__item'));
+  var rows  = Array.prototype.slice.call(document.querySelectorAll('#sift ~ .roll .roll__item'));
   var count = document.getElementById('sift-count');
 
   function apply(tag){
