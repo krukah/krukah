@@ -2,7 +2,6 @@
 layout: page
 title: about me
 plate: compass
-register: true
 lead: >-
   High energy physics, trading, exchanges, film, game theory, programming
   languages, formal verification, software engineering, market

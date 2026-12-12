@@ -1,37 +1,27 @@
-/* ══════════════════════════════════════════════════════════════════════
-   krukah.com — a line drawing on black.
-
-   Dark is plain black stock with grey lines and no ruling; colour is kept
-   for the plates and the accents. Light is a whiteprint: blue lines on
-   white paper, ruled. Every colour resolves from the tokens below, so the
-   plates and the ruling invert with everything else.
-   ══════════════════════════════════════════════════════════════════════ */
+/* krukah.com: a line drawing. Dark is black stock with grey lines, light is
+   the same drawing on white; colour is kept for the plates and the accents.
+   Every colour resolves from the tokens below. */
 :root{
-  /* dark is the default: black stock, grey lines, no ruling */
+  /* dark is the default */
   --bg:#000000; --bg2:#050505; --panel:#0a0a0a;
-  --line:#262626; --line2:#3d3d3d; --grid:transparent; --grid2:transparent;
+  --line:#262626; --line2:#3d3d3d;
   --ink:#f2f2f2; --dim:#a8a8a8; --faint:#6e6e6e; --hot:#ffe0a0;
   --green:#c9f5cf; --violet:#e2d3ff;
   --sel-bg:#333333; --sel-fg:#ffffff;
 
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  /* Prose is the one place the blueprint bends. Set --prose to var(--mono)
-     for an all-monospace site; everything else keeps working. */
   --prose:"IBM Plex Serif",Georgia,"Times New Roman",serif;
 
   --wrap:50rem;      /* page gutter to gutter */
   --measure:34rem;   /* running text, roughly 62 characters */
 }
 
-/* Light is the negative of the same print: blue lines on white paper, the
-   way a whiteprint reverses a blueprint. One block, because the script in
-   <head> stamps data-theme from either the saved choice or the OS. */
 :root[data-theme="light"]{
-  --bg:#f4f7fb; --bg2:#eaf1f8; --panel:#e9f0f8;
-  --line:#7ea9cd; --line2:#4d7fae; --grid:#e7eef6; --grid2:#dae5f0;
-  --ink:#0a2a50; --dim:#2f5a86; --faint:#4c7196; --hot:#96590c;
+  --bg:#fafafa; --bg2:#f2f2f2; --panel:#f0f0f0;
+  --line:#d9d9d9; --line2:#a8a8a8;
+  --ink:#111111; --dim:#4d4d4d; --faint:#6b6b6b; --hot:#96590c;
   --green:#1c6f47; --violet:#5f47a0;
-  --sel-bg:#bcd6ee; --sel-fg:#0a2a50;
+  --sel-bg:#dcdcdc; --sel-fg:#111111;
 }
 
 *{box-sizing:border-box}
@@ -51,29 +41,6 @@ main{position:relative; overflow-x:clip}
 .skip{position:absolute; left:-9999px}
 .skip:focus{left:1rem; top:.6rem; z-index:10; background:var(--bg2);
   border:1px solid var(--hot); padding:.4rem .7rem; color:var(--ink)}
-
-/* the drawing grid: fine rules every 32px, heavier ones every 128px, the
-   way a sheet of drafting stock is ruled.
-
-   The sheet is registered to the content column, not to the window, so a
-   rule falls in the same place relative to the layout at every width. The
-   ruled layer bleeds 3200px past the column either side — a whole number
-   of both pitches (100 x 32, 25 x 128) — so the lattice stays in phase,
-   and main clips the overhang. Percentages cannot do this: in
-   background-position their basis is (area - image), which is zero for a
-   gradient with no background-size, and vw would count the scrollbar. */
-.sheet{position:absolute; top:0; bottom:0; left:0; right:0;
-  max-width:var(--wrap); margin-inline:auto; pointer-events:none}
-.field{
-  position:absolute; top:0; bottom:0; left:-3200px; right:-3200px;
-  background-image:
-    repeating-linear-gradient(0deg,var(--grid2) 0 1px,transparent 1px 128px),
-    repeating-linear-gradient(90deg,var(--grid2) 0 1px,transparent 1px 128px),
-    repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 32px),
-    repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 32px);
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,#0009 86%,transparent 100%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 62%,#0009 86%,transparent 100%);
-}
 
 /* ── plates ─────────────────────────────────────────────────────────────
    Every post carries its own line figure. Strokes do not scale with the
@@ -140,10 +107,8 @@ main{position:relative; overflow-x:clip}
   flex:0 0 auto}
 .band::after{content:""; flex:1; height:8px;
   border-bottom:1px solid var(--line); border-right:1px solid var(--line2)}
-.band a{color:var(--faint); text-decoration:none; letter-spacing:.08em}
-.band a:hover{color:var(--hot)}
 
-/* ── lists: projects and posts ────────────────────────────────────────────────────────── */
+/* ── lists: projects and posts ────────────────────────────────────────── */
 .roll{list-style:none; margin:0; padding:0; background:var(--bg)}
 .roll__item{border-bottom:1px solid var(--line)}
 .roll__item:first-child{border-top:1px solid var(--line)}
@@ -189,18 +154,6 @@ main{position:relative; overflow-x:clip}
   border-color:var(--dim)}
 .sift__count{margin-left:auto; font-size:10.5px; letter-spacing:.08em;
   color:var(--faint); font-variant-numeric:tabular-nums}
-
-/* ── empty writing register ───────────────────────────────────────────── */
-.hush{position:relative; background:var(--bg); border:1px solid var(--line);
-  padding:1.5rem 1.35rem; color:var(--faint); font-size:13.5px; line-height:1.85}
-.hush::before,.hush::after{content:""; position:absolute; width:12px;
-  height:12px; border:1px solid var(--line2)}
-.hush::before{top:-1px; left:-1px; border-right:0; border-bottom:0}
-.hush::after{bottom:-1px; right:-1px; border-left:0; border-top:0}
-.hush p{margin:0; max-width:var(--measure)}
-.hush a{color:var(--hot); text-decoration:none;
-  border-bottom:1px solid var(--line2)}
-.hush a:hover{border-bottom-color:var(--hot)}
 
 /* ── post page ────────────────────────────────────────────────────────── */
 .post__head{padding:3rem 0 2rem; border-bottom:1px solid var(--line);
@@ -294,11 +247,9 @@ body:has(.prose > :is(.bleed, .stage):last-child) :is(.after, footer){display:no
   color:var(--faint); margin-bottom:.3rem}
 .after__next{text-align:right; margin-left:auto}
 
-
 /* ── register pages ─────────────────────────────────────────────────────
-   /about/ is a list of facts, not an essay, so it is set the way the rest
-   of the site sets data: mono, full width, headings as banded dimension
-   rules, entries on hairlines. Posts keep the prose treatment above. */
+   /about/ is a list of facts, not an essay: mono, full width, headings as
+   banded rules, entries on hairlines. */
 .hero--reg{display:grid; gap:2rem; grid-template-columns:1fr;
   align-items:center}
 @media(min-width:720px){
@@ -348,11 +299,6 @@ body:has(.prose > :is(.bleed, .stage):last-child) :is(.after, footer){display:no
 .highlight .il{color:var(--violet)}
 .highlight .o,.highlight .ow,.highlight .p{color:var(--dim)}
 
-/* ── page prose (about, etc.) ─────────────────────────────────────────── */
-.page__head{padding:3rem 0 0}
-.page__title{margin:0; font-family:var(--prose); font-weight:600;
-  font-size:clamp(27px,4.4vw,38px); line-height:1.12; letter-spacing:-.015em}
-
 /* ── footer: one line under a rule ────────────────────────────────────── */
 .foot{margin-top:4rem}
 .foot .wrap{display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; padding-top:1.1rem;
@@ -361,14 +307,12 @@ body:has(.prose > :is(.bleed, .stage):last-child) :is(.after, footer){display:no
 .foot a{color:var(--dim); text-decoration:none}
 .foot a:hover{color:var(--hot)}
 
-/* ── Redex widgets (assets/redex). The widgets color and set type only
-   through --rdx-* tokens, so they print in this palette and flip with the
-   theme. Rule ink, binder hue and highlighter stay three separate channels:
-   pale on the cyanotype, deep on the whiteprint. */
+/* ── Redex widgets (/redex/). The widgets colour and set type only through
+   --rdx-* tokens, so they follow this palette and flip with the theme. */
 :root{
-  --rdx-bg:var(--panel); --rdx-sunk:var(--bg2); --rdx-box2:var(--grid);
+  --rdx-bg:var(--panel); --rdx-sunk:var(--bg2); --rdx-box2:var(--bg2);
   --rdx-ink:var(--ink); --rdx-muted:var(--dim); --rdx-line:var(--line);
-  --rdx-node:var(--line2); --rdx-hover:var(--grid2); --rdx-accent:var(--hot);
+  --rdx-node:var(--line2); --rdx-hover:var(--panel); --rdx-accent:var(--hot);
   --rdx-danger:#ffb4a8;
   --rdx-text-font:var(--mono); --rdx-code-font:var(--mono);
   --rdx-alpha:#e2d3ff; --rdx-beta:#9fd8ff; --rdx-eta:#9ff0d8; --rdx-delta:#ffb59a;
@@ -389,7 +333,6 @@ body:has(.prose > :is(.bleed, .stage):last-child) :is(.after, footer){display:no
   --rdx-s1:#fde68a; --rdx-s1-edge:#c99a00; --rdx-s2:#bfe7fb; --rdx-s2-edge:#3594c6;
   --rdx-s3:#fbd0e6; --rdx-s3-edge:#c9518a; --rdx-s4:#cdf0c2; --rdx-s4-edge:#46a03a;
 }
-
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;

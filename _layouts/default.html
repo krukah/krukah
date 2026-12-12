@@ -17,7 +17,7 @@
         var light = root.getAttribute('data-theme') === 'light';
         flip.setAttribute('aria-pressed', light ? 'true' : 'false');
         flip.setAttribute('aria-label',
-          light ? 'Switch to the blueprint' : 'Switch to the whiteprint');
+          light ? 'Switch to dark' : 'Switch to light');
       }
       flip.addEventListener('click', function(){
         var light = root.getAttribute('data-theme') !== 'light';
@@ -29,6 +29,5 @@
       paint();
     })();
   </script>
-  {% include analytics.html %}
 </body>
 </html>

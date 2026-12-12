@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-<div class="sheet" aria-hidden="true"><span class="field"></span></div>
 <div class="wrap">
 
   <div class="hero">
@@ -9,9 +8,7 @@ layout: default
     <p class="hero__say">{{ content }}</p>
     <div class="hero__meta">
       <span>{{ site.location }}</span>
-      {%- if site.posts.size > 0 %}
       <span>{{ site.posts | size }} POSTS</span>
-      {%- endif %}
     </div>
   </div>
 
@@ -30,8 +27,6 @@ layout: default
   </ol>
 
   <h2 class="band" id="writing">WRITING</h2>
-
-  {%- if site.posts.size > 0 %}
   <div class="sift" id="sift" role="group" aria-label="Filter posts by tag">
     <button type="button" data-tag="*" aria-pressed="true">all</button>
     {%- assign tags = site.tags | sort %}
@@ -40,24 +35,30 @@ layout: default
     {%- endfor %}
     <span class="sift__count" id="sift-count" aria-live="polite">{{ site.posts | size }} posts</span>
   </div>
-
-  {% include roll.html posts=site.posts %}
-  {%- else %}
-  <div class="hush">
-    <p>No posts yet.</p>
-    <p>The <a href="{{ '/feed.xml' | relative_url }}">feed</a> is live if you
-    want to be told when that changes.</p>
-  </div>
-  {%- endif %}
+  <ol class="roll">
+    {%- for post in site.posts %}
+    <li class="roll__item" data-tags="{{ post.tags | join: ' ' }}">
+      <a class="roll__link" href="{{ post.url | relative_url }}">
+        {% include plate.html name=post.plate %}
+        <time class="roll__when" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m" }}</time>
+        <span class="roll__title">{{ post.title }}</span>
+        <span class="roll__tag">{{ post.tags | first }}</span>
+        <span class="roll__meta">
+          <span>{{ post.date | date: "%Y.%m" }}</span>
+          <span>{{ post.tags | first }}</span>
+        </span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
 
 </div>
 
 <script>
 (function(){
   var sift = document.getElementById('sift');
-  if (!sift) return;
   var chips = Array.prototype.slice.call(sift.querySelectorAll('button'));
-  var rows  = Array.prototype.slice.call(document.querySelectorAll('#sift ~ .roll .roll__item'));
+  var rows  = Array.prototype.slice.call(document.querySelectorAll('#sift + .roll .roll__item'));
   var count = document.getElementById('sift-count');
 
   function apply(tag){
