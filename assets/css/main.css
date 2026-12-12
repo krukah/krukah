@@ -35,7 +35,7 @@
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:4rem}  /* anchors land below the sticky bar */
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:var(--mono); font-size:15px; line-height:1.6;
@@ -99,7 +99,8 @@ main{position:relative; overflow-x:clip}
 .plate--lg .p-w{stroke-width:3}
 
 /* ── top bar ──────────────────────────────────────────────────────────── */
-.top{position:relative; z-index:2}
+/* The bar stays at the top of the window; it carries the stock's colour so the page scrolls under it. */
+.top{position:sticky; top:0; z-index:10; background:var(--bg)}
 .top .wrap{display:flex; justify-content:space-between; align-items:center;
   gap:1rem; flex-wrap:wrap; padding-top:1.1rem; padding-bottom:1.1rem;
   border-bottom:1px solid var(--line); font-size:12px; letter-spacing:.05em}
