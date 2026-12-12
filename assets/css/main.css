@@ -8,7 +8,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 :root{
   /* dark is the default: black stock, grey lines, no ruling */
-  --bg:#000000; --bg2:#050505; --panel:#0a0a0a; --panel2:#0d0d0d;
+  --bg:#000000; --bg2:#050505; --panel:#0a0a0a;
   --line:#262626; --line2:#3d3d3d; --grid:transparent; --grid2:transparent;
   --ink:#f2f2f2; --dim:#a8a8a8; --faint:#6e6e6e; --hot:#ffe0a0;
   --green:#c9f5cf; --violet:#e2d3ff;
@@ -27,7 +27,7 @@
    way a whiteprint reverses a blueprint. One block, because the script in
    <head> stamps data-theme from either the saved choice or the OS. */
 :root[data-theme="light"]{
-  --bg:#f4f7fb; --bg2:#eaf1f8; --panel:#e9f0f8; --panel2:#eff4fa;
+  --bg:#f4f7fb; --bg2:#eaf1f8; --panel:#e9f0f8;
   --line:#7ea9cd; --line2:#4d7fae; --grid:#e7eef6; --grid2:#dae5f0;
   --ink:#0a2a50; --dim:#2f5a86; --faint:#4c7196; --hot:#96590c;
   --green:#1c6f47; --violet:#5f47a0;
@@ -353,27 +353,13 @@ body:has(.prose > :is(.bleed, .stage):last-child) :is(.after, footer){display:no
 .page__title{margin:0; font-family:var(--prose); font-weight:600;
   font-size:clamp(27px,4.4vw,38px); line-height:1.12; letter-spacing:-.015em}
 
-/* ── footer ───────────────────────────────────────────────────────────── */
+/* ── footer: one line under a rule ────────────────────────────────────── */
 .foot{margin-top:4rem}
-.foot .wrap{padding-bottom:3rem}
-.block{display:grid; grid-template-columns:repeat(2,1fr);
-  border:1px solid var(--line2); background:var(--bg)}
-.block > div{padding:.55rem .8rem; min-width:0;
-  border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
-.block > div:nth-child(2n){border-right:0}
-.block > div:nth-last-child(-n+2){border-bottom:0}
-@media(min-width:640px){
-  .block{grid-template-columns:repeat(4,1fr)}
-  .block > div{border-bottom:0}
-  .block > div:nth-child(2n){border-right:1px solid var(--line)}
-  .block > div:last-child{border-right:0}
-}
-.block dt{margin:0 0 .3rem; font-size:9px; letter-spacing:.14em;
-  color:var(--faint)}
-.block dd{margin:0; font-size:11.5px; letter-spacing:.03em; color:var(--ink);
-  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.block a{color:var(--hot); text-decoration:none}
-.block a:hover{text-decoration:underline}
+.foot .wrap{display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; padding-top:1.1rem;
+  padding-bottom:3rem; border-top:1px solid var(--line); font-size:11.5px;
+  letter-spacing:.03em; color:var(--faint)}
+.foot a{color:var(--dim); text-decoration:none}
+.foot a:hover{color:var(--hot)}
 
 /* ── Redex widgets (assets/redex). The widgets color and set type only
    through --rdx-* tokens, so they print in this palette and flip with the
