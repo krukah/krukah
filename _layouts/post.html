@@ -15,7 +15,7 @@ layout: default
         {%- assign words = page.content | number_of_words %}
         <span>{{ words | divided_by: 220 | plus: 1 }} MIN</span>
         {%- for tag in page.tags %}
-        <a href="{{ '/' | relative_url }}#{{ tag }}">{{ tag }}</a>
+        <span>{{ tag }}</span>
         {%- endfor %}
       </div>
     </div>

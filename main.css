@@ -138,22 +138,8 @@ main{position:relative; overflow-x:clip}
 .roll__link:hover .roll__title{color:var(--hot)}
 .roll__link:hover .p-l{stroke:var(--line2)}
 .roll__link:hover .p-f{stroke:var(--dim)}
+.roll--bare .roll__link{grid-template-columns:44px 1fr; grid-template-areas:"plate title"}
 .roll__link:focus-visible{outline:1px solid var(--hot); outline-offset:-1px}
-.roll__item.is-out{display:none}
-
-/* ── tag filter ───────────────────────────────────────────────────────── */
-.sift{display:flex; gap:.4rem; flex-wrap:wrap; align-items:center;
-  padding:0 0 1rem}
-.sift button{
-  appearance:none; background:none; cursor:pointer; font:inherit;
-  font-size:11px; letter-spacing:.09em; color:var(--faint);
-  border:1px solid var(--line); padding:.3rem .65rem;
-}
-.sift button:hover{color:var(--ink); border-color:var(--line2)}
-.sift button[aria-pressed="true"]{color:var(--bg); background:var(--dim);
-  border-color:var(--dim)}
-.sift__count{margin-left:auto; font-size:10.5px; letter-spacing:.08em;
-  color:var(--faint); font-variant-numeric:tabular-nums}
 
 /* ── post page ────────────────────────────────────────────────────────── */
 .post__head{padding:3rem 0 2rem; border-bottom:1px solid var(--line);
@@ -169,9 +155,6 @@ main{position:relative; overflow-x:clip}
 .post__meta{display:flex; gap:1.25rem; flex-wrap:wrap; margin:1.1rem 0 0;
   font-size:11px; letter-spacing:.08em; color:var(--faint);
   font-variant-numeric:tabular-nums}
-.post__meta a{color:var(--faint); text-decoration:none;
-  border-bottom:1px dashed var(--line2)}
-.post__meta a:hover{color:var(--hot)}
 
 /* Prose runs the full width of the page; the larger size keeps a line near 75 characters. */
 .prose{font-family:var(--prose); font-size:clamp(17.5px, 2.4vw, 19.5px); line-height:1.7;

@@ -1,8 +1,7 @@
 # Order here is the order on the page. Add homelab entries as they happen.
 - name: Novig
   url: https://novig.com
-  plate: ladder
-  est: 2021
+  plate: novig
   blurb: >-
     America's most liquid sports prediction market. Revolutionizing the industry
     one order book at a time. Come build with us!
@@ -10,7 +9,6 @@
 - name: Robopoker
   url: https://robopoker.io
   plate: tree
-  est: 2021
   blurb: >-
     A complete NLHE solver toolkit in Rust, from nanosecond hand evaluation
     to depth-limited subgame search. Chasing state-of-the-art parity with
@@ -19,7 +17,6 @@
 - name: Navier
   url: https://github.com/krukah/navier
   plate: candles
-  est: 2026
   blurb: >-
     A Hyperliquid client in Rust, optimized for bare metal.
     Expressive types, full stack trading tools, and a
@@ -28,7 +25,6 @@
 - name: CERN
   url: https://cds.cern.ch/record/2859916
   plate: rosette
-  est: 2018
   blurb: >-
     Herchel Smith fellow at ATLAS. New Small Wheel calibration, combinatoric
     algorithms for jet reconstruction, and Lorentz boost networks.
