@@ -1,0 +1,12 @@
+<link rel="stylesheet" href="/redex/redex.css">
+<script type="module">
+  import init, { mountAll } from '/redex/redex.js';
+  await init();
+  mountAll();
+</script>
+<section class="stage" aria-label="Redex workbench">
+  <div data-redex="rules"></div>
+  <div data-redex="examples"></div>
+  <div data-redex="workbench" data-example="beta"></div>
+  <div data-redex="graph"></div>
+</section>

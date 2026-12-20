@@ -857,11 +857,10 @@ function appear(...els) {
   els.forEach(e => e?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease" }));
 }
 
-/* ---------- Layouts: the map is one of them, so a single control chooses what the sheet shows ---------- */
+/* ---------- Layouts: a single control chooses what the sheet shows. The map is built but has no button. ---------- */
 const LAYOUTS = [
   { key: "survey", label: "Survey", hint: "The ruler as the way in" },
   { key: "read", label: "Read", hint: "Library, statement and proof" },
-  { key: "map", label: "Map", hint: "The atlas, full screen" },
 ];
 function redraw() {
   if (!state.data) return;

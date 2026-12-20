@@ -3,8 +3,6 @@ layout: default
 ---
 <div class="wrap">
 
-  {%- assign interactive = false %}
-  {%- if content contains 'class="bleed' or content contains 'class="stage' %}{% assign interactive = true %}{% endif %}
   <header class="post__head">
     <div class="post__id">
       {% include plate.html name=page.plate %}
@@ -14,25 +12,23 @@ layout: default
     <p class="post__sub">{{ page.description }}</p>
     {%- endif %}
     <div class="post__bar">
-      <div class="post__meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
-        {%- assign words = page.content | number_of_words %}
-        <span>{{ words | divided_by: 220 | plus: 1 }} MIN</span>
-        {%- for tag in page.tags %}
-        <span>{{ tag }}</span>
-        {%- endfor %}
-      </div>
-      {%- if interactive %}
-      {%- comment %} A post with a full-width interactive piece reads two ways: the writing, or the piece alone.
+      {%- if page.interactive %}
+      {%- comment %} A post with an interactive reads two ways: the writing, or the interactive alone, full width.
            The view lives in the URL (#interactive), set before first paint so neither view flashes. {% endcomment %}
       <nav class="view" aria-label="View">
         <a href="#writing" data-view="writing">writing</a>
         <a href="#interactive" data-view="interactive">interactive</a>
       </nav>
       {%- endif %}
+      <div class="post__meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        {%- for tag in page.tags %}
+        <span>{{ tag }}</span>
+        {%- endfor %}
+      </div>
     </div>
   </header>
-  {%- if interactive %}
+  {%- if page.interactive %}
   <script>
     (function(){
       var root = document.documentElement;
@@ -66,6 +62,14 @@ layout: default
   <article class="prose">
     {{ content }}
   </article>
+
+</div>
+{%- if page.interactive %}
+<div class="piece">
+  {% include interactive/{{ page.interactive }}.html %}
+</div>
+{%- endif %}
+<div class="wrap">
 
   <nav class="after" aria-label="More posts">
     {%- if page.previous %}

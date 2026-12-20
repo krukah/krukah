@@ -10,7 +10,12 @@ location: NEW YORK
 timezone: America/New_York
 
 # A post is /:title/, from its file name. Front matter: title, date, one tag,
-# a plate (a file in _includes/plates), and a one-sentence description.
+# a plate (a file in _includes/plates), a one-sentence description, and an
+# interactive (a file in _includes/interactive, without .html). A post with an
+# interactive gets the writing / interactive switch: the layout sets the
+# interactive full width after the text, so the post's body is only writing.
+# The interactive is a full-width iframe (class="bleed") or a stage of widgets
+# (class="stage"); see the two there now.
 permalink: /:title/
 defaults:
   - scope: { type: posts }

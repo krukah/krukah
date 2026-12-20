@@ -861,11 +861,10 @@ function appear(...els) {
   els.forEach(e => e?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease" }));
 }
 
-/* ---------- Layouts: the map is one of them, so a single control chooses what the sheet shows ---------- */
+/* ---------- Layouts: a single control chooses what the sheet shows. The map is built but has no button. ---------- */
 const LAYOUTS = [
   { key: "survey", label: "Survey", hint: "The ruler as the way in" },
   { key: "read", label: "Read", hint: "Library, statement and proof" },
-  { key: "map", label: "Map", hint: "The atlas, full screen" },
 ];
 function redraw() {
   if (!state.data) return;
@@ -2011,13 +2010,12 @@ fetch("data.json")
   follow();
   new MutationObserver(follow).observe(host, { attributes: true, attributeFilter: ["data-theme"] });
 })();
-/* The site's frame is a window tall; any layout but the wide map asks for as much as its whole sheet needs. */
+/* The site's frame is a window tall; the sheet asks for as much as it needs. */
 (() => {
   const frame = window.frameElement;
   if (!frame) return;
-  const sheet = document.getElementById("sheet"), wide = matchMedia("(min-width: 1041px)");
+  const sheet = document.getElementById("sheet");
   const fit = () => {
-    if (sheet.dataset.layout === "map" && wide.matches) { frame.style.height = ""; return; }
     const body = getComputedStyle(document.body);
     sheet.style.minHeight = "0px";
     const need = sheet.offsetHeight + parseFloat(body.paddingTop) + parseFloat(body.paddingBottom);

@@ -172,34 +172,38 @@ main{position:relative; overflow-x:clip}
 .prose > :first-child{margin-top:0}
 .prose h2{font-size:17px}
 .prose h3{font-size:15px; color:var(--dim)}
-.prose ul:not(.redex *),.prose ol:not(.redex *){margin-top:1.15rem; padding-left:1.4rem}
-.prose li:not(.redex *) + li{margin-top:.4rem}
-.prose li:not(.redex *)::marker{color:var(--faint)}
+.prose ul,.prose ol{margin-top:1.15rem; padding-left:1.4rem}
+.prose li + li{margin-top:.4rem}
+.prose li::marker{color:var(--faint)}
 .prose blockquote{margin:1.6rem 0; padding:0 0 0 1.1rem;
   border-left:1px solid var(--hot); color:var(--dim); font-style:italic}
 .prose blockquote p + p{margin-top:.8rem}
 .prose hr{border:0; border-top:1px solid var(--line); margin:2.25rem 0}
-.prose code:not(.redex *){font-family:var(--mono); font-size:.84em; color:var(--green);
+.prose code{font-family:var(--mono); font-size:.84em; color:var(--green);
   background:var(--panel); padding:.1em .35em; border:1px solid var(--line)}
 .prose pre{margin:1.6rem 0; padding:1rem 1.1rem; overflow-x:auto;
   background:var(--panel); border:1px solid var(--line);
   font-family:var(--mono); font-size:13px; line-height:1.62}
 .prose pre code{background:none; border:0; padding:0; color:var(--ink);
   font-size:inherit}
-/* Full width: a figure (.bleed, an iframe such as the proof atlas in /no-regrets/) or a stage of widgets (.stage, the
-   workbench in /redex/) leaves the prose column and runs gutter to gutter of the window. Container units on the
-   body measure the window without its scrollbar. */
-body:has(:is(.bleed, .stage)){container-type:inline-size}
-.prose > :is(.bleed, .stage){display:block; width:100cqw; box-sizing:border-box;
-  margin-inline:calc(-1 * (max(0px, (100cqw - var(--wrap)) / 2) + 1.5rem)) 0; margin-block:2.25rem;
-  border:0; border-block:1px solid var(--line)}
-.prose > .bleed{height:min(88vh, 960px)}
-/* A post ends in its interactive part: text first, then the full-width piece as the last thing on the page, with
-   no links or footer after it. An iframe is at least the viewport tall; the page inside may ask for more. */
-.prose > :is(.bleed, .stage):last-child{margin-bottom:0; border-bottom:0}
-.prose > .bleed:last-child{height:100dvh}
-body:has(.prose > :is(.bleed, .stage):last-child):not(:has(.view)) :is(.after, footer){display:none}
-/* Without script there is no switch and the page shows both. */
+/* The interactive: a post names one in front matter (interactive: name, from _includes/interactive/name.html) and
+   the layout sets it after the text, outside the page column, so it runs the width of the window. It is a figure
+   (.bleed, an iframe such as the proof atlas in /no-regrets/) or a stage of widgets (.stage, the workbench in
+   /redex/). An iframe is at least a window tall; the page inside may ask for more. */
+.piece{margin-top:2.25rem; border-top:1px solid var(--line)}
+.piece > .bleed{display:block; width:100%; height:100dvh; border:0}
+/* A stage is four panels, two by two and ruled like a drafting sheet, split 3:2: rules beside examples, then the workbench
+   beside its graph. Narrower, the panels stack in that order. */
+.piece > .stage{display:grid; grid-template-columns:minmax(0, 1fr); align-content:start; min-height:100dvh; font-size:14px}
+.stage > .redex{margin:0; padding:1.5rem; align-content:start; border-top:1px solid var(--line)}
+.stage > .redex:first-child{border-top:0}
+@media(min-width:1100px){
+  .piece > .stage{grid-template-columns:minmax(0, 3fr) minmax(0, 2fr)}
+  .stage > .redex:nth-child(2){border-top:0}
+  .stage > .redex:nth-child(odd){border-right:1px solid var(--line)}
+}
+/* The writing / interactive switch leads the bar under the header; the date and tag close it. Without script there
+   is no switch and the page shows both: the text, then the interactive. */
 .view{display:none}
 [data-view] .view{display:flex; gap:1.75rem; font-size:11px; letter-spacing:.12em; text-transform:uppercase}
 .view a{color:var(--faint); text-decoration:none; padding:0 0 .8rem; margin-bottom:-1px;
@@ -207,22 +211,9 @@ body:has(.prose > :is(.bleed, .stage):last-child):not(:has(.view)) :is(.after, f
 .view a:hover{color:var(--dim)}
 .view a[aria-current]{color:var(--ink); border-bottom-color:var(--hot)}
 .view a:focus-visible{outline:1px solid var(--hot); outline-offset:3px}
-[data-view="writing"] .prose > :is(.bleed, .stage){display:none}
-[data-view="interactive"] :is(.after, footer){display:none}
-[data-view="interactive"] .prose{padding-top:0}
-[data-view="interactive"] .prose > :not(.bleed, .stage, script, link){display:none}
-[data-view="interactive"] .prose > :is(.bleed, .stage){margin-block:0; border-top:0}
-/* A stage is four panels, two by two and ruled like a drafting sheet, split 3:2: rules beside examples, then the workbench
-   beside its graph. Narrower, the panels stack in that order. */
-.prose > .stage{display:grid; grid-template-columns:minmax(0, 1fr); align-content:start; min-height:100dvh;
-  padding:0; font-size:14px}
-.stage > .redex{margin:0; padding:1.5rem; align-content:start; border-top:1px solid var(--line)}
-.stage > .redex:first-child{border-top:0}
-@media(min-width:1100px){
-  .prose > .stage{grid-template-columns:minmax(0, 3fr) minmax(0, 2fr)}
-  .stage > .redex:nth-child(2){border-top:0}
-  .stage > .redex:nth-child(odd){border-right:1px solid var(--line)}
-}
+[data-view="writing"] .piece{display:none}
+[data-view="interactive"] :is(.prose, .after, footer){display:none}
+[data-view="interactive"] .piece{margin-top:0; border-top:0}
 /* Inside a stage the workbench's term strip keeps to its column instead of running out to the window. */
 .stage .redex > .rdx-scroll{margin-inline:0; border-inline:1px solid var(--rdx-line)}
 .prose figure{margin:2rem 0}

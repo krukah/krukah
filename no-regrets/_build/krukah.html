@@ -22,13 +22,12 @@
   follow();
   new MutationObserver(follow).observe(host, { attributes: true, attributeFilter: ["data-theme"] });
 })();
-/* The site's frame is a window tall; any layout but the wide map asks for as much as its whole sheet needs. */
+/* The site's frame is a window tall; the sheet asks for as much as it needs. */
 (() => {
   const frame = window.frameElement;
   if (!frame) return;
-  const sheet = document.getElementById("sheet"), wide = matchMedia("(min-width: 1041px)");
+  const sheet = document.getElementById("sheet");
   const fit = () => {
-    if (sheet.dataset.layout === "map" && wide.matches) { frame.style.height = ""; return; }
     const body = getComputedStyle(document.body);
     sheet.style.minHeight = "0px";
     const need = sheet.offsetHeight + parseFloat(body.paddingTop) + parseFloat(body.paddingBottom);
