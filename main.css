@@ -183,7 +183,7 @@ main{position:relative; overflow-x:clip}
   font-family:var(--mono); font-size:13px; line-height:1.62}
 .prose pre code{background:none; border:0; padding:0; color:var(--ink);
   font-size:inherit}
-/* Full width: a figure (.bleed, an iframe such as the proof atlas in /mccfr/) or a stage of widgets (.stage, the
+/* Full width: a figure (.bleed, an iframe such as the proof atlas in /no-regrets/) or a stage of widgets (.stage, the
    workbench in /redex/) leaves the prose column and runs gutter to gutter of the window. Container units on the
    body measure the window without its scrollbar. */
 body:has(:is(.bleed, .stage)){container-type:inline-size}
