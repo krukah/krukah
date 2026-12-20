@@ -40,20 +40,20 @@
 }
 /* Two themes, and inversion is a theme: an inverted element (a selection, a pressed control) takes the other theme's
    palette, so everything inside it, code included, is drawn in the right colours with no per-element fixes. */
-:root, :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) { --paper: var(--light-paper); --ink: var(--light-ink); --ink-2: var(--light-ink-2); --ink-3: var(--light-ink-3); --rule: var(--light-rule); --wash: var(--light-wash); --thumb: var(--light-thumb);
+:root, :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) { --paper: var(--light-paper); --ink: var(--light-ink); --ink-2: var(--light-ink-2); --ink-3: var(--light-ink-3); --rule: var(--light-rule); --wash: var(--light-wash); --thumb: var(--light-thumb);
   --a-matching: var(--light-a-matching); --a-normal: var(--light-a-normal); --a-tree: var(--light-a-tree); --a-cfr: var(--light-a-cfr); --a-lottery: var(--light-a-lottery); --a-extensive: var(--light-a-extensive); --a-other: var(--ink-2); }
-:is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) { --paper: var(--dark-paper); --ink: var(--dark-ink); --ink-2: var(--dark-ink-2); --ink-3: var(--dark-ink-3); --rule: var(--dark-rule); --wash: var(--dark-wash); --thumb: var(--dark-thumb);
+:is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) { --paper: var(--dark-paper); --ink: var(--dark-ink); --ink-2: var(--dark-ink-2); --ink-3: var(--dark-ink-3); --rule: var(--dark-rule); --wash: var(--dark-wash); --thumb: var(--dark-thumb);
   --a-matching: var(--dark-a-matching); --a-normal: var(--dark-a-normal); --a-tree: var(--dark-a-tree); --a-cfr: var(--dark-a-cfr); --a-lottery: var(--dark-a-lottery); --a-extensive: var(--dark-a-extensive); --a-other: var(--ink-2); }
 :root[data-theme="dark"] { color-scheme: dark; }
-:root[data-theme="dark"], :root[data-theme="dark"] :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) { --paper: var(--dark-paper); --ink: var(--dark-ink); --ink-2: var(--dark-ink-2); --ink-3: var(--dark-ink-3); --rule: var(--dark-rule); --wash: var(--dark-wash); --thumb: var(--dark-thumb);
+:root[data-theme="dark"], :root[data-theme="dark"] :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) { --paper: var(--dark-paper); --ink: var(--dark-ink); --ink-2: var(--dark-ink-2); --ink-3: var(--dark-ink-3); --rule: var(--dark-rule); --wash: var(--dark-wash); --thumb: var(--dark-thumb);
   --a-matching: var(--dark-a-matching); --a-normal: var(--dark-a-normal); --a-tree: var(--dark-a-tree); --a-cfr: var(--dark-a-cfr); --a-lottery: var(--dark-a-lottery); --a-extensive: var(--dark-a-extensive); --a-other: var(--ink-2); }
-:root[data-theme="dark"] :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) { --paper: var(--light-paper); --ink: var(--light-ink); --ink-2: var(--light-ink-2); --ink-3: var(--light-ink-3); --rule: var(--light-rule); --wash: var(--light-wash); --thumb: var(--light-thumb);
+:root[data-theme="dark"] :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) { --paper: var(--light-paper); --ink: var(--light-ink); --ink-2: var(--light-ink-2); --ink-3: var(--light-ink-3); --rule: var(--light-rule); --wash: var(--light-wash); --thumb: var(--light-thumb);
   --a-matching: var(--light-a-matching); --a-normal: var(--light-a-normal); --a-tree: var(--light-a-tree); --a-cfr: var(--light-a-cfr); --a-lottery: var(--light-a-lottery); --a-extensive: var(--light-a-extensive); --a-other: var(--ink-2); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { color-scheme: dark; }
-  :root:not([data-theme="light"]), :root:not([data-theme="light"]) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) { --paper: var(--dark-paper); --ink: var(--dark-ink); --ink-2: var(--dark-ink-2); --ink-3: var(--dark-ink-3); --rule: var(--dark-rule); --wash: var(--dark-wash); --thumb: var(--dark-thumb);
+  :root:not([data-theme="light"]), :root:not([data-theme="light"]) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) { --paper: var(--dark-paper); --ink: var(--dark-ink); --ink-2: var(--dark-ink-2); --ink-3: var(--dark-ink-3); --rule: var(--dark-rule); --wash: var(--dark-wash); --thumb: var(--dark-thumb);
   --a-matching: var(--dark-a-matching); --a-normal: var(--dark-a-normal); --a-tree: var(--dark-a-tree); --a-cfr: var(--dark-a-cfr); --a-lottery: var(--dark-a-lottery); --a-extensive: var(--dark-a-extensive); --a-other: var(--ink-2); }
-  :root:not([data-theme="light"]) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .drow.self, .tok.decl.self, .fnode.self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"], .inspector .acts button:hover) { --paper: var(--light-paper); --ink: var(--light-ink); --ink-2: var(--light-ink-2); --ink-3: var(--light-ink-3); --rule: var(--light-rule); --wash: var(--light-wash); --thumb: var(--light-thumb);
+  :root:not([data-theme="light"]) :is(.seg button[aria-pressed="true"], .theme:hover, .sq-btn:hover, .hl.sel, .row.sel, pre.src .self, .prow .go.root, .prow .tw:hover, .prow .tw[aria-expanded="true"]) { --paper: var(--light-paper); --ink: var(--light-ink); --ink-2: var(--light-ink-2); --ink-3: var(--light-ink-3); --rule: var(--light-rule); --wash: var(--light-wash); --thumb: var(--light-thumb);
   --a-matching: var(--light-a-matching); --a-normal: var(--light-a-normal); --a-tree: var(--light-a-tree); --a-cfr: var(--light-a-cfr); --a-lottery: var(--light-a-lottery); --a-extensive: var(--light-a-extensive); --a-other: var(--ink-2); }
 }
 .a-matching { --ac: var(--a-matching); } .a-normal { --ac: var(--a-normal); } .a-tree { --ac: var(--a-tree); }
@@ -257,7 +257,7 @@ code { font-family: var(--font-code); }
 .tree-label { margin-bottom: var(--s1); }
 .empty { color: var(--ink-3); font-style: italic; padding: var(--s2) 0; }
 
-/* Centre: the map, or the declaration in three fixed panels */
+/* Centre: the declaration in three fixed panels */
 .c-centre { display: grid; grid-template-rows: minmax(0, 1fr); }
 .decl-grid {
   display: grid; min-height: 0;
@@ -331,197 +331,13 @@ svg.graph .edge { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 svg.graph .edge.dashed { stroke-dasharray: 5 4; }
 svg.graph .more { fill: var(--ink-3); font-family: var(--font-text); font-style: italic; font-size: var(--t-md); }
 
-/* Map: docs/review.md's diagram, folders as boxes, files as nodes, on a sheet you drag and zoom.
-   With a declaration in hand everything off its lineage recedes, and the river of it stays lit. */
-#map-body { position: relative; overflow: hidden; padding: 0; cursor: grab; touch-action: none; overscroll-behavior: contain; scrollbar-gutter: auto; background:
-  radial-gradient(circle, var(--rule) 1px, transparent 1.5px) 0 0 / 24px 24px; }
-#map-body.dragging { cursor: grabbing; }
-.map {
-  position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; flex-direction: column; gap: var(--s7);
-  padding: var(--s6); background: transparent;
-}
-.map-edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-.map-edge { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
-.map.lit .map-edge { stroke: var(--rule); }
-.map.lit .map-edge.on { stroke: var(--ink); stroke-width: 2.5; }
-.map.lit .mbox:not(.on) { border-color: var(--rule); }
-.map.lit .mbox:not(.on) > header { color: var(--ink-3); }
-.map.lit .fnode:not(.self):not(.down):not(.up) { opacity: 0.32; }
-.map.lit .scell:not(.self):not(.down):not(.up)::before { opacity: 0.32; }
-
-/* The nested map: outer boxes set the frame, inner content is laid out in its own natural shape (reflowed to the
-   frame's proportions) and scaled to fit inside it from the top left. Folder cards hold their files; file chips
-   hold their declarations; each declaration holds its source. Zoom cross-fades a frame's label into its content. */
-.map.nest { gap: 64px; padding: 32px; }
-.map.nest .map-row { gap: 24px; }
-/* Cards keep one hairline at every zoom (1px on screen), and the same border whether or not they hold the lineage. */
-.card { position: relative; height: 300px; border: 0; background: var(--paper); overflow: hidden; }
-/* The frame is drawn on top of everything the card holds, so no content or background can cover an edge. Its width
-   is set on the rim alone: a variable on the sheet would restyle every element beneath it on each zoom step. */
-.card > .rim { position: absolute; inset: 0; z-index: 3; pointer-events: none; border: 1px solid var(--ink); }
-.card > .summary {
-  display: grid; position: absolute; inset: 0; align-content: start; row-gap: calc(var(--sf) * 0.25);
-  padding: calc(var(--sf) * 0.35); background: var(--paper);
-}
-.card > .summary .stitle { font-size: var(--sf); line-height: 1.1; font-weight: 600; white-space: nowrap; }
-.card > .summary .big { font-size: calc(var(--sf) * 0.42); line-height: 1.3; }
-.card > .summary .strip { gap: calc(var(--sf) * 0.06); }
-.card > .summary .scell { width: calc(var(--sf) * 0.5); height: calc(var(--sf) * 0.5); }
-.card > .summary .scell::before { inset: 0; border-width: calc(var(--sf) * 0.04); border-left-width: calc(var(--sf) * 0.12); }
-.nest-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 /* Hover is instant; a click eases. While `easing` is on the page (a moment after any click or key), colours,
    borders and fades transition, and replaced panel contents fade in; a pointer-driven change turns them off. */
 html.easing *, html.easing *::before, html.easing *::after {
   transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease,
     opacity 0.24s ease, visibility 0.24s !important;
 }
-.map.nest.instant *, .map.nest.instant *::before, .map.nest.instant *::after { transition: none !important; }
-.card > .nest-in > .mbox { border: 0; }
-.map.nest .fnode { position: relative; overflow: hidden; }
-/* Inside a card everything flows left to right, wrapping, so a content box can take any proportions its frame asks. */
-.map.nest .layer { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s2); }
-.map.nest .layer > .fnode { flex: 0 0 176px; }
-.map.nest .layer > .mbox { flex: 1 1 380px; }
-.map.nest .fnode > .decls {
-  display: grid; position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; padding: 4px; border: 0; background: var(--paper);
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 2px 8px; align-content: start;
-}
-.map.nest .dent { position: relative; overflow: hidden; height: 40px; border-bottom: 1px dotted var(--rule); }
-.map.nest .dent > .drow { height: 18px; }
-.map.nest .dent > pre.msrc {
-  display: block; position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; padding: 2px 4px; font-size: 12px; line-height: 1.5;
-  white-space: pre; background: var(--paper); width: max-content;
-}
-.map.nest .dent > pre.msrc .ln { width: 3ch; margin-right: 1ch; }
-.map.nest .map-edge path { vector-effect: non-scaling-stroke; }
-.map.nest .decls .dfile { grid-column: 1 / -1; }
-
-/* The ladder of abstraction: zooming out folds files into their folder, zooming in opens files into their
-   declarations. Each rung is laid out in full and shown by the map's level; nothing is built on the fly. */
-.summary, .decls { display: none; }
-.map[data-level="0"] .mbox > .layer, .map[data-level="0"] .mbox > .flow { display: none; }
-.map[data-level="0"] .summary { display: grid; row-gap: var(--s4); padding-top: var(--s4); }
-.map[data-level="0"] .mbox > header { height: 96px; }
-.map[data-level="0"] .mbox > header .tok, .map[data-level="0"] .mbox > header .tok.text { font-size: 40px; }
-.map[data-level="0"] .mbox > header .ct { font-size: 28px; }
-.map[data-level="0"] .mbox > header .sep { font-size: 40px; }
-.summary .big { font-size: 30px; line-height: 40px; color: var(--ink-2); }
-.summary .big b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.summary .strip { display: flex; flex-wrap: wrap; gap: 0; }
-.scell { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.scell::before {
-  content: ""; position: absolute; inset: 4px; border: 2px solid var(--rule); border-left: 8px solid var(--ac, var(--ink-3)); background: var(--paper);
-}
-.scell.down::before { background: color-mix(in srgb, var(--ac, var(--ink)) 35%, var(--paper)); border-color: var(--ac, var(--ink)); }
-.scell.up::before { border-color: var(--ac, var(--ink)); box-shadow: inset 0 0 0 3px var(--ac, var(--ink)); }
-.scell.self::before { background: var(--ink); border-color: var(--ink); }
-.scell:hover::before { outline: 3px solid var(--ink); }
-.map[data-level="2"] .decls { display: grid; padding: var(--s1) 0 2px; border-top: 1px dotted var(--rule); margin-top: 2px; }
-.decls .dfile { color: var(--ink-3); font-style: italic; font-family: var(--font-text); font-size: 11px; padding-top: var(--s1); }
-.drow {
-  display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; height: 18px; border: 0; background: none;
-  padding: 0 var(--s1) 0 0; cursor: pointer; font: inherit; font-size: 11px; color: var(--ink-2); text-align: left; white-space: nowrap;
-}
-.drow .glyph { width: 18px; font-size: 12px; }
-.drow span:last-child { overflow: hidden; text-overflow: ellipsis; }
-.drow:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-.drow.down { color: var(--ink); font-weight: 700; }
-.drow.up { color: var(--ink); text-decoration: underline 1.5px dotted var(--ac, var(--ink)); text-underline-offset: 2px; }
-.drow.self { background: var(--paper); color: var(--ink); }
-.drow.self .glyph { color: inherit; }
-.map.lit[data-level="2"] .drow:not(.self):not(.down):not(.up) { opacity: 0.45; }
-.map[data-level="3"] .decls { display: grid; row-gap: 3px; padding: 2px 0; border-top: 1px dotted var(--rule); margin-top: 2px; }
-.dent { display: block; min-width: 0; }
-.dent pre.msrc { display: none; }
-.map[data-level="3"] .dent pre.msrc {
-  display: block; margin: 0 0 0 2px; padding: 1px 0 2px 3px; border-left: 1px solid var(--rule); font-size: 4.5px; line-height: 1.6;
-  white-space: pre; overflow: hidden; color: var(--ink);
-}
-.map[data-level="3"] .dent pre.msrc .ln { width: 3ch; margin-right: 1ch; }
-.map[data-level="3"] .drow { font-size: 6px; height: 9px; grid-template-columns: 9px minmax(0, 1fr); font-weight: 700; }
-.map[data-level="3"] .drow .glyph { width: 9px; font-size: 6.5px; }
-.map[data-level="3"] .decls .dfile { font-size: 5px; }
-.map.lit[data-level="3"] .dent:has(> .drow:not(.self):not(.down):not(.up)) { opacity: 0.5; }
-.map[data-level="3"] .dent:has(> .drow.self) pre.msrc { border-left: 1px solid var(--ink); }
-.tok.decl.self { background: var(--paper); color: var(--ink); }
-.tok.decl.self .glyph { color: inherit; }
-.tok.decl.down { text-decoration: underline 2px var(--ac, var(--ink)); text-underline-offset: 3px; }
-.tok.decl.up { text-decoration: underline 2px dotted var(--ac, var(--ink)); text-underline-offset: 3px; }
-.maptools { display: grid; grid-template-columns: minmax(0, 1fr) auto var(--s3) var(--ctl) 6ch var(--ctl) var(--ctl) var(--ctl); column-gap: var(--s1); align-items: center; height: var(--ctl); }
-.maptools .ladder button { padding: 0 var(--s3); }
-.maptools .zoom { text-align: center; font-size: var(--t-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.maptools .legend { gap: var(--s5); min-width: 0; overflow: hidden; }
-.maptools .key { display: inline-flex; align-items: center; gap: var(--s2); white-space: nowrap; }
-.maptools .key i { display: inline-block; width: 22px; height: 14px; border: 1px solid var(--ink-3); border-left-width: 3px; }
-.maptools .key i.down { background: var(--wash); border-color: var(--ink); }
-.maptools .key i.up { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.maptools .key i.self { background: var(--ink); border-color: var(--ink); }
-.maptools .key i.off { opacity: 0.32; }
-/* The inspector: a panel of the same build, pinned to the map's corner. */
-.inspector {
-  position: absolute; top: var(--s4); right: var(--s4); width: 380px; background: var(--paper); border: 1px solid var(--ink);
-  display: grid; grid-template-rows: 44px auto; cursor: default; box-shadow: 4px 4px 0 var(--rule);
-}
-.inspector .panel-h .label { color: var(--ink); }
-.inspector .in-b { display: grid; row-gap: var(--s2); padding: var(--s4) var(--s5); grid-template-rows: 28px 32px 48px auto var(--ctl); }
-.inspector .kind { font-size: var(--t-md); }
-.inspector h3 { margin: 0; font-family: var(--font-code); font-size: 18px; line-height: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.inspector h3 .ns { color: var(--ink-3); font-weight: 400; }
-.inspector .doc { font-size: var(--t-md); line-height: 24px; -webkit-line-clamp: 2; margin: 0; }
-.inspector .flowstat { display: grid; grid-template-columns: var(--cell) 10ch 4ch 1fr; column-gap: var(--s2); row-gap: var(--s1); align-items: center; font-size: var(--t-md); color: var(--ink-2); }
-.inspector .flowstat b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
-.inspector .flowstat .sq { width: var(--cell); height: var(--cell); border: 1px solid var(--ink-2); }
-.inspector .flowstat .sq.down { background: var(--ac, var(--ink-2)); border-color: var(--ac, var(--ink-2)); }
-.inspector .flowstat .sq.up { border: 2px solid var(--ac, var(--ink-2)); }
-.inspector .acts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s2); }
-.inspector .acts button { height: var(--ctl); border: 1px solid var(--ink); background: var(--paper); cursor: pointer; font-size: var(--t-md); }
-.inspector .acts button:hover { background: var(--paper); color: var(--ink); }
-.inspector.preview { border-style: dashed; }
-.map-row { display: grid; gap: var(--s5); position: relative; }
-.mbox {
-  position: relative; background: var(--paper); border: 1px solid var(--ink); min-width: 0;
-  padding: 0 var(--s4) var(--s4); display: flex; flex-direction: column; align-items: stretch; gap: var(--s2);
-}
-.mbox.sub { border: 1px dashed var(--ink-3); padding: 0 var(--s3) var(--s3); }
-.mbox > header {
-  display: flex; align-items: center; gap: var(--s2); height: 36px; border-bottom: 1px solid var(--rule); margin: 0 calc(-1 * var(--s4));
-  padding: 0 var(--s4);
-}
-.mbox.sub > header { height: var(--ctl); margin: 0 calc(-1 * var(--s3)); padding: 0 var(--s3); border-bottom-style: dashed; }
-.mbox > header .ct { margin-left: auto; color: var(--ink-3); font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
-/* Inside a folder every file sits in one track of a fixed grid, from the left; a subfolder takes a whole row. */
-.layer { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); align-items: start; gap: var(--s2); }
-.layer > .mbox { grid-column: 1 / -1; }
-.flow { color: var(--ink-3); font-size: var(--t-xs); line-height: 1; padding-left: var(--s3); }
-.map[data-level="0"] .layer.own, .map[data-level="1"] .layer.own { display: none; }
-.map[data-level="3"] .layer { grid-template-columns: repeat(auto-fill, minmax(392px, 1fr)); }
-.tok {
-  border: 0; background: none; padding: 0 2px; cursor: pointer; font: inherit; color: inherit; white-space: nowrap;
-}
 .hit { cursor: pointer; }
-.tok:hover { text-decoration: underline; text-underline-offset: 3px; }
-.fnode.hit:hover { border-color: var(--ink); }
-.mbox > header.hit:hover { background: var(--wash); }
-.mbox > header.hit:hover > .tok:first-child { text-decoration: underline; text-underline-offset: 3px; }
-.map[data-level="3"] .dent:hover > pre.msrc { border-left-color: var(--ink); }
-.scell { display: block; }
-.tok.text { cursor: default; text-decoration: none; }
-.tok.folder { color: var(--ink-2); }
-.mbox > header .tok { font-family: var(--font-code); font-size: var(--t-sm); font-weight: 600; }
-.mbox > header .tok.text { font-family: var(--font-text); font-size: var(--t-md); }
-.sep { color: var(--ink-3); }
-.fnode {
-  display: flex; flex-direction: column; align-items: stretch; min-height: 28px; min-width: 0;
-  padding: 2px var(--s2) 2px var(--s2); border: 1px solid var(--rule); border-left: 3px solid var(--ac, var(--ink-3));
-  font-family: var(--font-code); font-size: var(--t-xs); background: var(--paper);
-}
-.fname { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s1); min-height: 22px; }
-.fnode .decl { display: inline-flex; align-items: center; color: var(--ink-2); }
-.fnode .decl .glyph { width: var(--gl); }
-.fnode.down { background: var(--wash); border-color: var(--ac, var(--ink)); }
-.fnode.up { border-color: var(--ac, var(--ink)); box-shadow: inset 0 0 0 1px var(--ac, var(--ink)); }
-.fnode.self { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.fnode.self .decl, .fnode.self .tok, .fnode.self .sep { color: inherit; }
 
 /* Lineage */
 
@@ -554,10 +370,9 @@ html.easing *, html.easing *::before, html.easing *::after {
 .mag .v { font-family: var(--font-text); font-size: var(--t-sm); color: var(--ink-3); width: 3.5ch; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- Layouts: the same containers, rearranged; a hidden container is simply not placed ---------- */
-/* map    = the atlas alone.  read = library, statement and proof.  survey = the ruler as the way in.
+/* read = library, statement and proof.  survey = the ruler as the way in.
    The top row never moves; only the rows beneath it are re-cut. */
 @media (min-width: 1041px) {
-  .sheet[data-layout="map"]    { grid-template-areas: "title bar bar" "ruler ruler ruler" "centre centre centre"; }
   /* Read and survey run the ruler, the statement and the proof to their ends: the sheet grows past the window, and
      the page scrolls instead of them. The library asks for no height of its own and scrolls within what they leave. */
   .sheet:is([data-layout="read"], [data-layout="survey"]) {
@@ -565,9 +380,8 @@ html.easing *, html.easing *::before, html.easing *::after {
   }
   .sheet:is([data-layout="read"], [data-layout="survey"]) .c-left { contain: size; }
   .sheet[data-layout="survey"] { grid-template-areas: "title bar bar" "ruler ruler ruler" "centre centre centre"; }
-  .sheet[data-layout="map"] .c-ruler, .sheet[data-layout="map"] .c-left, .sheet[data-layout="map"] .c-right,
   .sheet[data-layout="survey"] .c-left, .sheet[data-layout="survey"] .c-right { display: none; }
-  .sheet[data-layout="map"] .c-centre, .sheet[data-layout="survey"] .c-centre { border-right: 0; }
+  .sheet[data-layout="survey"] .c-centre { border-right: 0; }
 
   .sheet[data-layout="survey"] .c-ruler {
     --cell: 16px; --cell-gap: 4px; align-content: start;
@@ -642,7 +456,6 @@ html.easing *, html.easing *::before, html.easing *::after {
   .decl-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 340px 320px 360px 420px; grid-template-areas: "ident" "neigh" "stmt" "body"; }
   .decl-grid > .p-stmt { border-right: 0; }
   .ident h2 { font-size: 21px; }
-  .map-row { grid-template-columns: minmax(0, 1fr) !important; }
 }
 </style>
 
@@ -688,33 +501,7 @@ html.easing *, html.easing *::before, html.easing *::after {
     </div>
   </section>
 
-  <section class="c-centre" aria-label="Map and declaration">
-    <section class="panel tooled" id="map-view" hidden>
-      <div class="panel-h"><span class="label">Map</span><span class="hint">docs/review.md · drag to pan; scroll or pinch to zoom from folders to files to declarations to source</span></div>
-      <div class="tools">
-        <div class="maptools">
-          <div class="legend">
-            <span class="key"><i class="self"></i>here</span>
-            <span class="key"><i class="down"></i>upstream <b id="m-down">0</b> files</span>
-            <span class="key"><i class="up"></i>downstream <b id="m-up">0</b> files</span>
-            <span class="key"><i class="off"></i>off the lineage</span>
-          </div>
-          <div class="seg ladder" role="group" aria-label="Rung of the map" id="ladder">
-            <button data-rung="0" aria-pressed="false" title="Folders: each a summary of its files">Folders</button>
-            <button data-rung="1" aria-pressed="true" title="Files, as in docs/review.md">Files</button>
-            <button data-rung="2" aria-pressed="false" title="Every declaration in every file">Declarations</button>
-            <button data-rung="3" aria-pressed="false" title="The source of every declaration">Source</button>
-          </div>
-          <span></span>
-          <button class="sq-btn" id="zoom-out" title="Zoom out (−)" aria-label="Zoom out">−</button>
-          <span class="zoom" id="zoom-v">100%</span>
-          <button class="sq-btn" id="zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
-          <button class="sq-btn" id="zoom-fit" title="Fit the whole map (0)" aria-label="Fit">⤢</button>
-          <button class="sq-btn" id="zoom-here" title="Centre on the current declaration (.)" aria-label="Locate">⌖</button>
-        </div>
-      </div>
-      <div class="panel-b" id="map-body"></div>
-    </section>
+  <section class="c-centre" aria-label="Declaration">
     <div class="decl-grid" id="decl-view">
       <section class="panel p-ident">
         <div class="panel-h"><span class="label">Declaration</span><span class="hint" id="ident-hint"></span></div>
@@ -793,7 +580,7 @@ const LEAN_TACTIC = new Set(("exact refine rw simp simpa only intro intros use l
 const LEAN_SORT = new Set(["Type", "Prop", "Sort"]);
 const LEAN_PUNCT = /(:=|=>|[()[\]{}⟨⟩,:|←·])/;
 
-const state = { data: null, by: new Map(), sel: null, dir: "down", query: "", view: "map", order: "reading",
+const state = { data: null, by: new Map(), sel: null, dir: "down", query: "", order: "reading",
   filters: new Set(FILTERS.map(f => f.key)), openDirs: new Set(), expanded: new Map(), maxDepth: 1, maxReach: 1,
   down: new Set(), up: new Set() };
 
@@ -861,7 +648,7 @@ function appear(...els) {
   els.forEach(e => e?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease" }));
 }
 
-/* ---------- Layouts: a single control chooses what the sheet shows. The map is built but has no button. ---------- */
+/* ---------- Layouts: a single control chooses what the sheet shows ---------- */
 const LAYOUTS = [
   { key: "survey", label: "Survey", hint: "The ruler as the way in" },
   { key: "read", label: "Read", hint: "Library, statement and proof" },
@@ -869,21 +656,15 @@ const LAYOUTS = [
 function redraw() {
   if (!state.data) return;
   const d = state.by.get(state.sel);
-  if (state.view === "map") { if (mapWrap()) applyCam(); else renderMap(d); } else drawNeighbourhood(d);
+  drawNeighbourhood(d);
 }
 function setLayout(key) {
   $("sheet").dataset.layout = key;
   store.set("atlas.layout", key);
-  if (key !== "map") store.set("atlas.decl", key);
   LAYOUTS.forEach(l => press("layout-" + l.key, l.key === key));
-  state.view = key === "map" ? "map" : "decl";
-  $("map-view").hidden = state.view !== "map";
-  $("decl-view").hidden = state.view !== "decl";
   if (!state.data) return;
-  const d = state.by.get(state.sel);
-  if (state.view === "map") { if (mapWrap()) { paintMap(); applyCam(); } else renderMap(d); } else renderDecl(d);
+  renderDecl(state.by.get(state.sel));
 }
-const openDecl = () => setLayout(LAYOUTS.some(l => l.key === store.get("atlas.decl")) ? store.get("atlas.decl") : "read");
 (() => {
   $("layouts").replaceChildren(...LAYOUTS.map((l, i) => el("button", {
     id: "layout-" + l.key, "aria-pressed": "false", title: `${l.hint} (${i + 1})`, onclick: () => setLayout(l.key),
@@ -893,10 +674,7 @@ const openDecl = () => setLayout(LAYOUTS.some(l => l.key === store.get("atlas.de
   document.addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     const l = LAYOUTS[Number(e.key) - 1];
-    if (l) { e.preventDefault(); setLayout(l.key); return; }
-    if (state.view !== "map") return;
-    const act = { "+": () => zoomBy(1.25), "=": () => zoomBy(1.25), "-": () => zoomBy(0.8), "0": () => fitMap(), ".": () => locate(), "[": () => goRung(Math.max(0, rungOf(cam.k) - 1)), "]": () => goRung(Math.min(3, rungOf(cam.k) + 1)) }[e.key];
-    if (act) { e.preventDefault(); glide(act); }
+    if (l) { e.preventDefault(); setLayout(l.key); }
   });
 })();
 
@@ -1136,7 +914,7 @@ function select(name, opts = {}) {
   if (!state.query) revealInTree(d);
   state.expanded = new Map();
   state.expandAll = false;
-  if (state.view === "map") { if ($("map-body").firstChild) paintMap(); else renderMap(d); } else renderDecl(d);
+  renderDecl(d);
   renderTree();
   paintRuler();
   renderProofTree();
@@ -1144,526 +922,6 @@ function select(name, opts = {}) {
   if (row) row.scrollIntoView({ block: "nearest" });
   if (window.matchMedia("(max-width: 720px)").matches && !opts.keepDrawer) setDrawer(false);
 }
-
-/* ---------- Map: review.md's diagram, chapters layered so every arrow points down ---------- */
-function layers(ids, edges) {
-  const depth = new Map(ids.map(i => [i, 0]));
-  for (let pass = 0; pass < ids.length; pass++)
-    for (const [a, b] of edges) if (depth.has(a) && depth.has(b) && depth.get(b) < depth.get(a) + 1) depth.set(b, depth.get(a) + 1);
-  const rows = [];
-  ids.forEach(i => (rows[depth.get(i)] ||= []).push(i));
-  return rows.filter(Boolean);
-}
-
-/* Outer frames are fixed by the coarse layout; each frame's contents reflow to its proportions and scale to fit it. */
-function renderMap(d) {
-  const port = $("map-body");
-  const sheet = buildSheet(3, 1280);
-  sheet.removeAttribute("data-level");
-  sheet.classList.add("nest", "measuring");
-  sheet.style.display = "";
-  // Each top folder becomes a card: its summary is the label, the folder itself the content.
-  sheet.querySelectorAll(".map-row > .mbox").forEach(box => {
-    const label = box.querySelector(":scope > .summary");
-    const inner = el("div", { class: "nest-in" });
-    const card = el("section", { class: "card mbox", "data-part": box.dataset.part });
-    box.replaceWith(card);
-    box.removeAttribute("data-part");
-    inner.append(box);
-    card.append(inner, label, el("div", { class: "rim" }));
-  });
-  port.replaceChildren(sheet, el("aside", { class: "inspector panel", id: "inspector", "aria-live": "polite" }));
-  nestLayout(sheet);
-  drawMapEdges(sheet, sheet.querySelector(".map-edges"), sheet._edges);
-  fitMap();
-  paintMap();
-}
-/* Reflow each content box at a few widths and keep the one whose shape best matches its frame; batched, so each
-   candidate width costs one layout for every frame at once. */
-function fitAll(items, widths) {
-  const best = items.map(() => ({ err: Infinity, w: 0, h: 0 }));
-  for (const mult of widths) {
-    items.forEach(it => { it.inner.style.width = it.base * mult + "px"; });
-    items.forEach((it, i) => {
-      const w = it.inner.offsetWidth || 1, h = it.inner.offsetHeight || 1;
-      const err = Math.abs(Math.log((h / w) / (it.H / it.W)));
-      if (err < best[i].err) best[i] = { err, w, h, mult };
-    });
-  }
-  items.forEach((it, i) => {
-    it.inner.style.width = it.base * best[i].mult + "px";
-    it.s = Math.min(it.W / best[i].w, it.H / best[i].h);
-    it.inner.style.transform = `scale(${it.s})`;
-  });
-}
-function nestLayout(sheet) {
-  state.frames = [];
-  const cards = [...sheet.querySelectorAll(".card")];
-  const fits = cards.map(card => ({ inner: card.querySelector(".nest-in"), W: card.clientWidth || 400, H: card.clientHeight || 300,
-    base: card.clientWidth || 400, card }));
-  fitAll(fits, [1, 1.5, 2, 3, 4, 6]);
-  fits.forEach(f => {
-    const title = f.card.querySelector(".stitle");
-    const sf = Math.min(64, f.W / (Math.max(6, title.textContent.length) * 0.62), f.H / 3.2);
-    f.card.querySelector(".summary").style.setProperty("--sf", sf + "px");
-    f.card._S = f.s;
-    f.card._frame = { el: f.card, parent: null, label: f.card.querySelector(".summary"), inner: f.inner, S: f.s, f: 13, level: 1 };
-    state.frames.push(f.card._frame);
-  });
-  const chips = [...sheet.querySelectorAll(".card .fnode")].filter(n => n.querySelector(":scope > .decls"));
-  const cfits = chips.map(n => ({ inner: n.querySelector(":scope > .decls"), W: n.clientWidth || 176, H: n.clientHeight || 28, base: 176, n }));
-  fitAll(cfits, [1, 2, 3, 4, 6, 8]);
-  cfits.forEach(c => {
-    const S = c.n.closest(".card")._S * c.s;
-    c.n._S = S;
-    c.n._frame = { el: c.n, parent: c.n.closest(".card")._frame, label: c.n.querySelector(":scope > .fname"), inner: c.inner, S, f: 11, level: 2 };
-    state.frames.push(c.n._frame);
-  });
-  sheet.classList.remove("measuring");
-  // Sources are built only when their file opens (see `unfold`); until then each one's scale is estimated from its
-  // longest line and line count, measured off two probes, since a source's box is linear in both.
-  const dents = [...sheet.querySelectorAll(".dent")];
-  if (!dents.length) return;
-  const probe = (cols, rows) => {
-    const pre = renderCode(dents[0]._decl, Array(rows).fill("M".repeat(cols)).join("\n"), 1, "msrc", false);
-    dents[0].append(pre);
-    const size = [pre.offsetWidth, pre.offsetHeight];
-    pre.remove();
-    return size;
-  };
-  const [w1, h1] = probe(10, 1), [w2, h2] = probe(30, 3);
-  const perCol = (w2 - w1) / 20, perRow = (h2 - h1) / 2;
-  const sizes = dents.map(t => [t.clientWidth || 168, t.clientHeight || 18]);
-  dents.forEach((t, i) => {
-    const [W, H] = sizes[i];
-    const lines = t._decl.source.split("\n");
-    const w = w1 + perCol * (Math.max(...lines.map(l => l.length)) - 10), h = h1 + perRow * (lines.length - 1);
-    const parent = t.closest(".fnode")._frame;
-    state.frames.push({ el: t, parent, label: t.querySelector(":scope > .drow"), inner: null,
-      S: parent.S * Math.min(W / w, H / h), f: 12, level: 3, decl: t._decl });
-  });
-  const median = level => { const v = state.frames.filter(f => f.level === level).map(f => f.S).sort((a, b) => a - b); return v[v.length >> 1] || 1; };
-  state.rungK = [null, 1, 2, 3].map(l => l && 10 / ({ 1: 13, 2: 11, 3: 12 }[l] * median(l)));
-}
-function buildSheet(level, width) {
-  const g = state.data.graph;
-  const top = id => { let x = id; while ((g.parts[x] || g.nodes[x])?.parent) x = (g.parts[x] || g.nodes[x]).parent; return x; };
-  const within = (id, box) => { let x = id; while (x) { const o = g.parts[x] || g.nodes[x]; if (o?.parent === box) return x; x = o?.parent; } return null; };
-  const namesOf = files => state.data.decls.filter(x => files.includes(x.file)).map(x => x.name);
-  const short = f => f.replace(/^Mccfr\//, "");
-  // Every target is its smallest container: clicks and previews are resolved by the innermost `.hit` (see mapPointer).
-  const hit = (e, go, names, label) => { e.classList.add("hit"); e._go = go; e._pv = { names, label }; return e; };
-  const firstOf = tk => tk.kind === "decl" ? tk.ref : state.data.firstDecl[tk.ref];
-  const tokens = list => list.flatMap((tk, i) => {
-    const sep = i ? [el("span", { class: "sep" }, "·")] : [];
-    if (tk.kind === "decl") {
-      const x = tk.ref && state.by.get(tk.ref);
-      return [...sep, x
-        ? hit(el("span", { class: "tok decl", "data-name": x.name, title: `${x.kind} ${x.name}` }, glyph(x.kind, x), tk.text), x.name, [x.name], x.name)
-        : el("span", { class: "tok text" }, tk.text)];
-    }
-    if (tk.kind === "text" || !tk.ref) return [...sep, el("span", { class: "tok text" }, tk.text)];
-    const files = tk.files || [tk.ref];
-    const label = tk.kind === "folder" ? tk.text : short(tk.ref);
-    return [...sep, hit(el("span", { class: "tok " + tk.kind, title: label }, tk.text), firstOf(tk), namesOf(files), label)];
-  });
-  const primary = list => list.find(tk => tk.ref && (tk.kind === "file" || tk.kind === "folder")) || list.find(tk => tk.ref);
-  const drow = x => hit(el("span", { class: "drow", "data-name": x.name, title: `${x.kind} ${x.name}` }, glyph(x.kind, x), el("span", {}, lastOf(x.name))),
-    x.name, [x.name], x.name);
-  const node = n => {
-    const lead = primary(n.tokens);
-    const e = el("span", { class: "fnode a-" + (AREA_OF_CHAPTER[n.chapter] || "other"), "data-files": n.files.join("\n"), title: n.files.map(short).join("\n") },
-      el("span", { class: "fname" }, tokens(n.tokens)),
-      level < 2 ? null : el("span", { class: "decls" }, n.files.flatMap(f => [
-        n.files.length > 1 ? el("span", { class: "dfile" }, f.split("/").at(-1)) : null,
-        ...state.data.decls.filter(x => x.file === f).map(x => Object.assign(
-          hit(el("span", { class: "dent" }, drow(x)), x.name, [x.name], x.name), { _decl: x }))])));
-    return lead ? hit(e, firstOf(lead), namesOf(n.files), n.files.map(short).join(" · ")) : e;
-  };
-  const chapter_of = f => state.data.chapters.find(c => c.files.includes(f))?.n;
-  const summary = (decls, title) => {
-    const files = [...new Set(decls.map(x => x.file))];
-    return el("div", { class: "summary" }, el("div", { class: "stitle" }, title),
-      el("div", { class: "big" }, el("b", {}, decls.length), " declarations · ", el("b", {}, files.length), " files"),
-      el("div", { class: "strip" }, files.map(f => {
-        const x = state.by.get(state.data.firstDecl[f]);
-        return hit(el("span", { class: "scell a-" + area(x), "data-files": f, title: short(f) }), x.name, namesOf([f]), short(f));
-      })));
-  };
-  const box = (id, sub) => {
-    const p = g.parts[id];
-    const inside = new Set();
-    const collect = id => (g.parts[id]?.items || []).forEach(x => g.parts[x] ? collect(x) : g.nodes[x].files.forEach(f => inside.add(f)));
-    collect(id);
-    const own = p.tokens.filter(t => t.kind === "file" && t.ref).map(t => t.ref);
-    own.forEach(f => inside.add(f));
-    const files = state.data.decls.filter(x => inside.has(x.file));
-    const head = el("header", {}, tokens(p.tokens), el("span", { class: "ct" }, files.length));
-    const lead = primary(p.tokens);
-    if (lead) hit(head, firstOf(lead), files.map(x => x.name), p.title);
-    const b = el("section", { class: "mbox" + (sub ? " sub" : ""), "data-part": id }, head);
-    if (!sub) b.append(summary(files, p.title));
-    // The folder's own file (Game.lean beside Game/) is its header at the files rung, and a node of its own below it.
-    if (own.length) b.append(el("div", { class: "layer own" }, own.map(f =>
-      node({ files: [f], chapter: chapter_of(f), tokens: [{ kind: "file", text: f.split("/").at(-1).replace(/\.lean$/, ""), ref: f }] }))));
-    const edges = g.edges.map(([a, c]) => [within(a, id), within(c, id)]).filter(([a, c]) => a && c && a !== c);
-    layers(p.items, edges).forEach((row, i) => {
-      if (i) b.append(el("div", { class: "flow", "aria-hidden": "true" }, "↓"));
-      b.append(el("div", { class: "layer" }, row.map(x => g.parts[x] ? box(x, true) : node(g.nodes[x]))));
-    });
-    return b;
-  };
-  const topEdges = [];
-  g.edges.forEach(([a, c]) => { const x = top(a), y = top(c); if (x !== y && !topEdges.some(([p, q]) => p === x && q === y)) topEdges.push([x, y]); });
-  const wrap = el("div", { class: "map", "data-level": String(level), style: `width:${width}px; display:none` });
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("class", "map-edges");
-  svg.setAttribute("aria-hidden", "true");
-  wrap.append(svg);
-  for (const row of layers(g.roots, topEdges)) {
-    const r = el("div", { class: "map-row", style: `grid-template-columns: repeat(${row.length}, minmax(0, 1fr))` });
-    row.forEach(id => r.append(box(id, false)));
-    wrap.append(r);
-  }
-  wrap._edges = topEdges;
-  wrap._drawn = false;
-  return wrap;
-}
-
-/* Offsets ignore the zoom transform, so edges are drawn once in the map's own coordinates. */
-function offsetIn(node, wrap) {
-  let x = 0, y = 0;
-  for (let e = node; e && e !== wrap; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
-  return { x, y, w: node.offsetWidth, h: node.offsetHeight };
-}
-/* Edges run on the grid: down from a box's left side, across in the gutter between rows, down into the target.
-   Each edge leaving a row gets its own lane in that gutter, and its own column on either box. */
-function drawMapEdges(wrap, svg, edges) {
-  svg.setAttribute("width", wrap.offsetWidth);
-  svg.setAttribute("height", wrap.offsetHeight);
-  svg.replaceChildren();
-  const NS = "http://www.w3.org/2000/svg";
-  const boxOf = id => wrap.querySelector(`.map-row > [data-part="${id}"]`);
-  const placed = edges.map(([a, b]) => ({ a, b, A: boxOf(a), B: boxOf(b) })).filter(e => e.A && e.B)
-    .map(e => ({ ...e, ra: offsetIn(e.A, wrap), rb: offsetIn(e.B, wrap) }));
-  const lanes = new Map(), outs = new Map(), ins = new Map();
-  placed.sort((p, q) => p.ra.y - q.ra.y || p.rb.x - q.rb.x).forEach(e => {
-    const row = e.ra.y + e.ra.h;
-    e.lane = lanes.get(row) || 0; lanes.set(row, e.lane + 1);
-    e.out = outs.get(e.a) || 0; outs.set(e.a, e.out + 1);
-    e.in = ins.get(e.b) || 0; ins.set(e.b, e.in + 1);
-  });
-  const LANE = 14, COL = 24, INSET = 48;
-  for (const e of placed) {
-    const x1 = e.ra.x + INSET + e.out * COL, y1 = e.ra.y + e.ra.h;
-    const x2 = e.rb.x + INSET + e.in * COL, y2 = e.rb.y;
-    const my = y1 + 20 + e.lane * LANE;
-    const g = document.createElementNS(NS, "g");
-    g.dataset.a = e.a;
-    g.dataset.b = e.b;
-    const path = document.createElementNS(NS, "path");
-    path.setAttribute("d", `M${x1},${y1} V${my} H${x2} V${y2 - 1}`);
-    const head = document.createElementNS(NS, "path");
-    head.setAttribute("d", `M${x2 - 10},${y2 - 16} L${x2},${y2 - 1} L${x2 + 10},${y2 - 16}`);
-    g.append(path, head);
-    g.setAttribute("class", "map-edge");
-    svg.append(g);
-  }
-}
-
-/* Build the sources of one file's declarations, the first time that file opens, and scale each to its frame. */
-function unfold(chip) {
-  if (!chip || chip.level !== 2 || chip.unfolded) return;
-  chip.unfolded = true;
-  const kids = state.frames.filter(f => f.parent === chip);
-  kids.forEach(f => {
-    f.inner = renderCode(f.decl, f.decl.source, f.decl.line, "msrc", false);
-    f.inner.style.visibility = "hidden";
-    f.el.append(f.inner);
-    f.o = undefined;
-  });
-  const sizes = kids.map(f => [f.el.clientWidth || 168, f.el.clientHeight || 18, f.inner.offsetWidth || 600, f.inner.offsetHeight || 120]);
-  kids.forEach((f, i) => {
-    const [W, H, w, h] = sizes[i];
-    const s = Math.min(W / w, H / h);
-    f.inner.style.transform = `scale(${s})`;
-    f.S = chip.S * s;
-  });
-}
-
-/* Paint the map for a lineage: the selection by default, or whatever the pointer is previewing. */
-function paintMap(focus = null) {
-  const sheets = [...document.querySelectorAll("#map-body .map")];
-  if (!sheets.length) return;
-  const names = focus ? focus.names : [state.sel];
-  const down = focus ? focus.down : state.down, up = focus ? focus.up : state.up;
-  const here = new Set(names);
-  const hereFiles = new Set(names.map(n => state.by.get(n).file));
-  const fileOf = n => state.by.get(n).file;
-  const downFiles = new Set([...down].map(fileOf).filter(f => !hereFiles.has(f)));
-  const upFiles = new Set([...up].map(fileOf).filter(f => !hereFiles.has(f) && !downFiles.has(f)));
-  for (const wrap of sheets) {
-    wrap.classList.add("lit");
-    wrap.querySelectorAll(".fnode").forEach(n => {
-      const fs = n.dataset.files.split("\n");
-      const k = fs.some(f => hereFiles.has(f)) ? "self" : fs.some(f => downFiles.has(f)) ? "down" : fs.some(f => upFiles.has(f)) ? "up" : "";
-      n.classList.remove("self", "down", "up");
-      if (k) n.classList.add(k);
-    });
-    wrap.querySelectorAll(".scell").forEach(c => {
-      const f = c.dataset.files;
-      c.classList.remove("self", "down", "up");
-      const k = hereFiles.has(f) ? "self" : downFiles.has(f) ? "down" : upFiles.has(f) ? "up" : "";
-      if (k) c.classList.add(k);
-    });
-    wrap.querySelectorAll(".tok.decl, .drow").forEach(t => {
-      const n = t.dataset.name;
-      t.classList.remove("self", "down", "up");
-      const k = here.has(n) ? "self" : down.has(n) ? "down" : up.has(n) ? "up" : "";
-      if (k) t.classList.add(k);
-    });
-    const on = new Set();
-    wrap.querySelectorAll(".mbox").forEach(b => {
-      const lit = !!b.querySelector(".fnode.self, .fnode.down, .fnode.up, .scell.self, .scell.down, .scell.up");
-      b.classList.toggle("on", lit);
-      if (lit) on.add(b.dataset.part);
-    });
-    wrap.querySelectorAll(".map-edge").forEach(e => e.classList.toggle("on", on.has(e.dataset.a) && on.has(e.dataset.b)));
-  }
-  $("m-down").textContent = downFiles.size;
-  $("m-up").textContent = upFiles.size;
-  inspect(focus, down, up, downFiles, upFiles);
-}
-function preview(names, label) {
-  if (!names || !names.length) return paintMap();
-  paintMap({ names, label, down: upstream(names), up: downstream(names) });
-}
-function inspect(focus, down, up, downFiles, upFiles) {
-  const box = $("inspector");
-  if (!box) return;
-  const one = !focus || focus.names.length === 1;
-  const d = state.by.get(focus ? focus.names[0] : state.sel);
-  const parts = d.name.split(".");
-  box.className = "inspector panel" + (focus ? " preview" : "") + " a-" + area(d);
-  const stat = (cls, word, n, files) =>
-    [el("span", { class: "sq " + cls }), el("span", {}, word), el("b", {}, n), el("span", {}, `declarations · ${files} files`)];
-  box.replaceChildren(
-    el("div", { class: "panel-h" }, el("span", { class: "label" }, focus ? "Preview" : "Here"),
-      el("span", { class: "hint ellipsis" }, one ? (chapterTitle(d) || "Outside the guide") : `${focus.names.length} declarations`)),
-    el("div", { class: "in-b" },
-      el("div", { class: "kind" }, one ? glyph(d.kind, d) : el("span", { class: "glyph" }, "▢"), el("span", { class: "sc" }, one ? d.kind : "file or folder")),
-      one ? el("h3", { title: d.name }, parts.length > 1 ? el("span", { class: "ns" }, parts.slice(0, -1).join(".") + ".") : null, parts.at(-1))
-          : el("h3", { title: focus.label }, focus.label),
-      one && d.doc ? el("p", { class: "doc", title: d.doc.replace(/`/g, "") }, inlineCode(d.doc)) : el("p", { class: "doc none" }, one ? "No docstring." : ""),
-      el("div", { class: "flowstat" }, stat("down", "upstream", down.size, downFiles.size), stat("up", "downstream", up.size, upFiles.size)),
-      el("div", { class: "acts" },
-        el("button", { onclick: () => glide(() => locate()), title: "Centre the map on it (.)" }, "⌖ Locate"),
-        el("button", { onclick: () => { if (focus && one) select(d.name); openDecl(); }, title: "Open it in the declaration layouts" }, "Read it →"))));
-}
-
-/* ---------- Map camera: drag to pan, scroll to zoom; each frame fades from label to contents as they come legible ---------- */
-const cam = { x: 0, y: 0, k: 1 };
-const KMIN = 0.05, KMAX = 400;
-const smooth = t => { const u = Math.min(1, Math.max(0, t)); return u * u * (3 - 2 * u); };
-const mapWrap = () => document.querySelector("#map-body .map");
-/* A frame shows its contents once their text would be 5–9px on screen; until then, its label. */
-/* One peek at a time: among siblings, only the frame nearest the pointer (or the window's centre) opens, once its
-   contents would be 5–9px on screen; every other frame keeps its label. Opening a frame makes its children the
-   next siblings to choose among, so exactly one chain of frames is open, from folder down to source. */
-function fade(k) {
-  const frames = state.frames || [];
-  const port = $("map-body"), p = port.getBoundingClientRect();
-  const px = p.left + (state.pt ? state.pt[0] : port.clientWidth / 2), py = p.top + (state.pt ? state.pt[1] : port.clientHeight / 2);
-  const dist = el => {
-    const r = el.getBoundingClientRect();
-    return Math.hypot(Math.max(r.left - px, 0, px - r.right), Math.max(r.top - py, 0, py - r.bottom));
-  };
-  const want = new Map();
-  let parent = null;
-  for (const level of [1, 2, 3]) {
-    const siblings = frames.filter(f => f.level === level && f.parent === parent);
-    if (!siblings.length) break;
-    let best = null, bd = Infinity;
-    for (const f of siblings) { const d = dist(f.el); if (d < bd) { bd = d; best = f; } }
-    const o = smooth((k * best.S * best.f - 5) / 4);
-    want.set(best, o);
-    if (o < 0.5) break;
-    unfold(best);
-    parent = best;
-  }
-  for (const fr of frames) {
-    if (!fr.inner) continue;
-    const o = want.get(fr) || 0;
-    if (fr.o !== undefined && Math.abs(fr.o - o) < 0.005) continue;
-    fr.o = o;
-    // A switch, not a blend: the frame shows its label or its contents, flipping once they are legible; a short CSS
-    // fade softens the flip. Only one layer is ever on screen, hoverable or lit.
-    const shown = o >= 0.5 ? 1 : 0, label = 1 - shown;
-    fr.inner.style.opacity = shown.toFixed(3);
-    fr.inner.style.visibility = shown < 0.005 ? "hidden" : "";
-    fr.inner.style.pointerEvents = shown < 0.005 ? "none" : "";
-    fr.label.style.opacity = label.toFixed(3);
-    fr.label.style.visibility = label < 0.005 ? "hidden" : "";
-    fr.label.style.pointerEvents = label < 0.005 ? "none" : "";
-  }
-}
-const rungOf = k => { const r = state.rungK || []; return r[3] && k >= r[3] ? 3 : r[2] && k >= r[2] ? 2 : r[1] && k >= r[1] ? 1 : 0; };
-function applyCam() {
-  const sheet = mapWrap();
-  if (sheet) {
-    sheet.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.k})`;
-    const hair = 1 / cam.k + "px";
-    (sheet._rims ||= [...sheet.querySelectorAll(".card > .rim")]).forEach(r => { r.style.borderWidth = hair; });
-  }
-  fade(cam.k);
-  const port = $("map-body"), step = 24 * cam.k;
-  port.style.backgroundSize = `${step}px ${step}px`;
-  port.style.backgroundPosition = `${cam.x}px ${cam.y}px`;
-  $("zoom-v").textContent = cam.k < 10 ? Math.round(cam.k * 100) + "%" : Math.round(cam.k) + "×";
-  const r = rungOf(cam.k);
-  document.querySelectorAll("#ladder button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.rung) === r)));
-}
-function zoomTo(k, cx, cy) {
-  const port = $("map-body");
-  cx ??= port.clientWidth / 2;
-  cy ??= port.clientHeight / 2;
-  k = Math.min(KMAX, Math.max(KMIN, k));
-  cam.x = cx - (cx - cam.x) * k / cam.k;
-  cam.y = cy - (cy - cam.y) * k / cam.k;
-  cam.k = k;
-  applyCam();
-}
-const zoomBy = (f, cx, cy) => zoomTo(cam.k * f, cx, cy);
-/* Clicked camera moves glide: compute where the move ends, then travel there, zoom on a log scale. */
-let glideId = 0;
-function glide(move) {
-  const a = { ...cam };
-  move();
-  const b = { ...cam };
-  Object.assign(cam, a);
-  const id = ++glideId, start = performance.now(), T = 320;
-  const step = now => {
-    if (id !== glideId) return;
-    const t = Math.min(1, (now - start) / T), u = 1 - Math.pow(1 - t, 3);
-    const k = a.k * Math.pow(b.k / a.k, u);
-    // Interpolate the world point under the window's top left, so the path is straight on the map.
-    const wx = (-a.x / a.k) + ((-b.x / b.k) - (-a.x / a.k)) * u, wy = (-a.y / a.k) + ((-b.y / b.k) - (-a.y / a.k)) * u;
-    cam.k = k;
-    cam.x = -wx * k;
-    cam.y = -wy * k;
-    applyCam();
-    if (t < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-function fitMap() {
-  const port = $("map-body"), sheet = mapWrap();
-  if (!sheet) return;
-  const W = port.clientWidth || 1280, H = port.clientHeight || 800;
-  const w = sheet.offsetWidth || 1280, h = sheet.offsetHeight || H;
-  cam.k = Math.max(KMIN, Math.min(W / w, H / h));
-  cam.x = (W - w * cam.k) / 2;
-  cam.y = Math.max(0, (H - h * cam.k) / 2);
-  applyCam();
-}
-/* Zoom to where the current declaration's own frame at that rung comes legible, centred on it. */
-function goRung(level) {
-  if (level === 0) return fitMap();
-  const wrap = mapWrap();
-  const frame = [null, ".card:has(.fnode.self)", ".fnode.self", ".dent:has(> .drow.self)"][level];
-  const at = [null, ".fnode.self", ".dent:has(> .drow.self)", ".dent:has(> .drow.self)"][level];
-  const target = wrap?.querySelector(frame);
-  const fr = target && (state.frames || []).find(f => f.el === target);
-  if (fr?.level === 3) unfold(fr.parent);
-  zoomTo(fr ? 11 / (fr.S * fr.f) : state.rungK[level]);
-  locate(wrap?.querySelector(at) || target);
-}
-/* Locate pins the selection's top left to one fixed point near the window's top left, whatever the zoom: the
-   card at the folders rung, the file at files, the declaration below that. Moving between rungs only changes
-   what grows from that corner, never where it starts. */
-const ORIGIN = 32;
-function locate(target) {
-  const port = $("map-body"), wrap = mapWrap();
-  if (!wrap) return;
-  const at = [".card:has(.fnode.self)", ".fnode.self", ".dent:has(> .drow.self)", ".dent:has(> .drow.self)"][rungOf(cam.k)];
-  target ||= wrap.querySelector(at) || wrap.querySelector(".fnode.self");
-  if (!target) return;
-  const r = target.getBoundingClientRect(), p = port.getBoundingClientRect();
-  cam.x += p.left + ORIGIN - r.left;
-  cam.y += p.top + ORIGIN - r.top;
-  // The peek follows the pointer; after a locate, it starts on what was located.
-  state.pt = [ORIGIN + 2, ORIGIN + 2];
-  applyCam();
-}
-(() => {
-  const port = $("map-body");
-  // Every scroll zooms, anchored at the pointer, and moves nothing else; panning is drag only. A pinch arrives as
-  // ctrl + wheel with small deltas, so it is scaled up; each event is capped so a fast flick can't lurch.
-  port.addEventListener("wheel", e => {
-    e.preventDefault();
-    glideId++;
-    const r = port.getBoundingClientRect();
-    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
-    const f = Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002));
-    zoomBy(Math.min(1.2, Math.max(1 / 1.2, f)), e.clientX - r.left, e.clientY - r.top);
-  }, { passive: false });
-  let drag = null;
-  port.addEventListener("pointerdown", e => {
-    if (e.button !== 0 || e.target.closest(".inspector")) return;
-    drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, id: e.pointerId };
-  });
-  port.addEventListener("pointermove", e => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-    if (!drag.moved) { drag.moved = true; port.classList.add("dragging"); port.setPointerCapture?.(drag.id); }
-    cam.x = drag.cx + dx;
-    cam.y = drag.cy + dy;
-    applyCam();
-  });
-  const end = () => { if (drag?.moved) { port.classList.remove("dragging"); port.dataset.dragged = "1"; } drag = null; };
-  port.addEventListener("pointerup", end);
-  port.addEventListener("pointercancel", end);
-  // The peek follows the pointer: as it moves, the frame nearest it is the one that opens.
-  let queued = false;
-  port.addEventListener("mousemove", e => {
-    const r = port.getBoundingClientRect();
-    state.pt = [e.clientX - r.left, e.clientY - r.top];
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      const sheet = mapWrap(), instant = moved(e);
-      if (instant) sheet?.classList.add("instant");
-      fade(cam.k);
-      sheet?.offsetWidth;
-      sheet?.classList.remove("instant");
-    });
-  });
-  port.addEventListener("mouseleave", () => { state.pt = null; fade(cam.k); });
-  // The innermost `.hit` under the pointer is the target: a word never decides its own hitbox, its container does.
-  let over = null;
-  port.addEventListener("mouseover", e => {
-    if (drag?.moved) return;
-    const h = e.target.closest(".inspector") ? null : e.target.closest(".hit");
-    if (h === over) return;
-    over = h;
-    if (h) preview(h._pv.names, h._pv.label); else preview(null);
-  });
-  port.addEventListener("mouseleave", () => { over = null; preview(null); });
-  port.addEventListener("click", e => {
-    if (e.target.closest("a, .inspector")) return;
-    const h = e.target.closest(".hit");
-    if (h?._go) select(h._go);
-  });
-  // A drag that ends over a name must not also click it.
-  port.addEventListener("click", e => { if (port.dataset.dragged) { delete port.dataset.dragged; e.stopPropagation(); e.preventDefault(); } }, true);
-  $("zoom-in").addEventListener("click", () => glide(() => zoomBy(1.25)));
-  $("zoom-out").addEventListener("click", () => glide(() => zoomBy(0.8)));
-  $("zoom-fit").addEventListener("click", () => glide(() => fitMap()));
-  document.querySelectorAll("#ladder button").forEach(b => b.addEventListener("click", () => glide(() => goRung(Number(b.dataset.rung)))));
-  $("zoom-here").addEventListener("click", () => glide(() => locate()));
-})();
 
 /* ---------- Declaration: three fixed panels, contents swapped ---------- */
 function splitSource(d) {
@@ -1818,8 +1076,8 @@ function renderGraph(d, W, H) {
   return svg;
 }
 
-/* `live` sources link each reference; the map's do not, since a click there picks the declaration around it. */
-function renderCode(d, text, firstLine, part, live = true) {
+/* Source with each reference linked to its declaration. */
+function renderCode(d, text, firstLine, part) {
   const deps = [...d.states, ...d.proof, ...d.usedBy];
   const byLast = new Map();
   deps.forEach(n => { if (!byLast.has(lastOf(n))) byLast.set(lastOf(n), n); });
@@ -1859,9 +1117,7 @@ function renderCode(d, text, firstLine, part, live = true) {
         else if (target) {
           const t = state.by.get(target);
           const cls = `ref a-${area(t)}` + (!d.states.includes(target) && d.proof.includes(target) ? " dashed" : "");
-          pre.append(live
-            ? el("a", { class: cls, href: "#", title: `${t.kind} ${target}`, onclick: e => { e.preventDefault(); select(target); } }, tok)
-            : el("span", { class: cls }, tok));
+          pre.append(el("a", { class: cls, href: "#", title: `${t.kind} ${target}`, onclick: e => { e.preventDefault(); select(target); } }, tok));
         } else if (LEAN_TACTIC.has(tok)) pre.append(el("span", { class: "tc" }, tok));
         else pre.append(tok);
         rest = rest.slice(tok.length || 1);
