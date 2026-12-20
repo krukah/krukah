@@ -142,17 +142,20 @@ main{position:relative; overflow-x:clip}
 .roll__link:focus-visible{outline:1px solid var(--hot); outline-offset:-1px}
 
 /* ── post page ────────────────────────────────────────────────────────── */
-.post__head{padding:3rem 0 2rem; border-bottom:1px solid var(--line);
-  display:grid; gap:1.75rem; grid-template-columns:1fr}
-@media(min-width:720px){
-  .post__head{grid-template-columns:150px 1fr; gap:2.5rem; align-items:center}
-}
+/* A compact header, the same over the writing and the interactive: a small plate beside the title, the description,
+   then one bar of meta on the left and the writing / interactive switch on the right. The bar's rule runs the width
+   of the top bar's rule, out into the page gutter, and the switch's tabs stand on it. */
+.post__head{padding-top:2rem}
+.post__id{display:flex; align-items:center; gap:1.1rem}
+.post__id .plate{width:56px}
 .post__title{margin:0; font-family:var(--prose); font-weight:600;
-  font-size:clamp(27px,4.4vw,40px); line-height:1.12; letter-spacing:-.015em;
+  font-size:clamp(25px,3.6vw,34px); line-height:1.12; letter-spacing:-.015em;
   text-wrap:balance}
 .post__sub{margin:.9rem 0 0; font-size:14px; color:var(--dim); line-height:1.6;
   max-width:var(--measure)}
-.post__meta{display:flex; gap:1.25rem; flex-wrap:wrap; margin:1.1rem 0 0;
+.post__bar{display:flex; justify-content:space-between; align-items:flex-end; gap:.5rem 1.5rem; flex-wrap:wrap;
+  margin:1.1rem -1.5rem 0; padding:0 1.5rem; border-bottom:1px solid var(--line)}
+.post__meta{display:flex; gap:1.25rem; flex-wrap:wrap; padding-bottom:.8rem;
   font-size:11px; letter-spacing:.08em; color:var(--faint);
   font-variant-numeric:tabular-nums}
 
@@ -196,17 +199,16 @@ body:has(:is(.bleed, .stage)){container-type:inline-size}
 .prose > :is(.bleed, .stage):last-child{margin-bottom:0; border-bottom:0}
 .prose > .bleed:last-child{height:100dvh}
 body:has(.prose > :is(.bleed, .stage):last-child):not(:has(.view)) :is(.after, footer){display:none}
-/* The writing / interactive switch. Without script there is no switch and the page shows both, as above. Writing is
-   the header and the text with the piece taken out; interactive is the piece alone, straight under the switch. */
+/* Without script there is no switch and the page shows both. */
 .view{display:none}
-[data-view] .view{display:flex; gap:1.5rem; padding:1.1rem 0 .9rem; border-bottom:1px solid var(--line);
-  font-size:11px; letter-spacing:.12em; text-transform:uppercase}
-.view a{color:var(--faint); text-decoration:none; padding-bottom:.25rem; border-bottom:1px solid transparent}
+[data-view] .view{display:flex; gap:1.75rem; font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+.view a{color:var(--faint); text-decoration:none; padding:0 0 .8rem; margin-bottom:-1px;
+  border-bottom:1px solid transparent}
 .view a:hover{color:var(--dim)}
 .view a[aria-current]{color:var(--ink); border-bottom-color:var(--hot)}
 .view a:focus-visible{outline:1px solid var(--hot); outline-offset:3px}
 [data-view="writing"] .prose > :is(.bleed, .stage){display:none}
-[data-view="interactive"] :is(.post__head, .after, footer){display:none}
+[data-view="interactive"] :is(.after, footer){display:none}
 [data-view="interactive"] .prose{padding-top:0}
 [data-view="interactive"] .prose > :not(.bleed, .stage, script, link){display:none}
 [data-view="interactive"] .prose > :is(.bleed, .stage){margin-block:0; border-top:0}
