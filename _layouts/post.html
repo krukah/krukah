@@ -2,6 +2,43 @@
 layout: default
 ---
 <div class="wrap">
+  {%- if content contains 'class="bleed' or content contains 'class="stage' %}
+
+  {%- comment %} A post with a full-width interactive piece reads two ways: the writing, or the piece alone.
+  The view lives in the URL (#interactive), set before first paint so neither view flashes. {% endcomment %}
+  <nav class="view" aria-label="View">
+    <a href="#writing" data-view="writing">writing</a>
+    <a href="#interactive" data-view="interactive">interactive</a>
+  </nav>
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var links = document.querySelectorAll('.view a');
+      function show(view, scroll){
+        root.setAttribute('data-view', view);
+        links.forEach(function(a){
+          if (a.dataset.view === view) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        if (scroll) window.scrollTo(0, 0);
+        // Widgets mounted while hidden measured nothing; let them lay out again.
+        window.dispatchEvent(new Event('resize'));
+      }
+      links.forEach(function(a){
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          var view = a.dataset.view;
+          history.replaceState(null, '', view === 'interactive' ? '#interactive' : location.pathname + location.search);
+          show(view, true);
+        });
+      });
+      window.addEventListener('hashchange', function(){
+        show(location.hash === '#interactive' ? 'interactive' : 'writing', true);
+      });
+      show(location.hash === '#interactive' ? 'interactive' : 'writing', false);
+    })();
+  </script>
+  {%- endif %}
 
   <header class="post__head">
     {% include plate.html name=page.plate scale='lg' %}
