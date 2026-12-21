@@ -5,9 +5,12 @@ import re
 import subprocess
 import sys
 
+# mccfr holds the theory and the guide; nlhe holds §15, the program and its cast proofs (Compute/, Cast/).
 root = pathlib.Path(sys.argv[1])
-raw = json.load(open(sys.argv[2]))
-out = sys.argv[3]
+nlhe = pathlib.Path(sys.argv[2])
+raw = json.load(open(sys.argv[3]))
+out = sys.argv[4]
+COMPUTING = 15
 
 AUXILIARY = {
     "casesOn", "rec", "recOn", "below", "brecOn", "binductionOn", "ibelow", "ind", "noConfusion", "noConfusionType",
@@ -44,7 +47,14 @@ def read_review(path):
 
 
 chapters, notes, headlines = read_review(root / "docs/review.md")
+headlines += re.findall(r"^#print axioms (\S+)$", (nlhe / "src/Axioms.lean").read_text(), re.M)
 chapter_of = {f: c["n"] for c in chapters for f in c["files"]}
+
+
+def src(path):
+    """Where a module's file lives: nlhe for the program and its casts, mccfr for the rest."""
+    return (root if path.startswith("Mccfr/") else nlhe) / "src" / path
+
 
 decls = [d for d in raw if d["kind"] != "recursor" and d["name"].split(".")[-1] not in AUXILIARY]
 by = {d["name"]: d for d in decls}
@@ -65,13 +75,15 @@ by = {d["name"]: d for d in decls}
 sources = {}
 for d in decls:
     path = d["module"].replace(".", "/") + ".lean"
-    lines = sources.setdefault(path, (root / "src" / path).read_text().split("\n"))
+    lines = sources.setdefault(path, src(path).read_text().split("\n"))
     d["file"] = path
     d["source"] = "\n".join(lines[d["line"] - 1 : d["end"]]).rstrip()
     d["states"] = sorted(n for n in set(d["states"]) if n in by and n != d["name"])
     d["proof"] = sorted(n for n in set(d["proof"]) if n in by and n != d["name"] and n not in d["states"])
     if d["file"] in chapter_of:
         d["chapter"] = chapter_of[d["file"]]
+    elif not path.startswith("Mccfr/"):
+        d["chapter"] = COMPUTING
     if d["name"] in headlines:
         d["headline"] = True
 
@@ -97,15 +109,23 @@ for d in decls:
     d["reach"] = len(closure(d["name"], lambda n: users[n]))
 
 
-def git(*args):
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True).stdout.strip()
+def git(repo, *args):
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True).stdout.strip()
 
 
-commit = git("log", "-1", "--format=%h")
-dirty = bool(git("status", "--porcelain", "--", "src"))
+def version(repo):
+    return git(repo, "log", "-1", "--format=%h") + ("+" if git(repo, "status", "--porcelain", "--", "src") else "")
+
+
+computing = next(c for c in chapters if c["n"] == COMPUTING)
+for f in sorted({d["file"] for d in decls if d.get("chapter") == COMPUTING}):
+    computing["files"].append(f)
+    notes.setdefault(f, "")
+
+commit = f"{version(root)} · nlhe {version(nlhe)}"
 decls.sort(key=lambda d: (d["file"], d["line"]))
 json.dump(
-    {"commit": commit + ("+" if dirty else ""), "chapters": chapters, "notes": notes, "decls": decls},
+    {"commit": commit, "chapters": chapters, "notes": notes, "decls": decls},
     open(out, "w"),
     ensure_ascii=False,
     separators=(",", ":"),

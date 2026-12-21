@@ -1,4 +1,10 @@
 import Mccfr
+import Compute.Kuhn
+import Compute.RockPaperScissors
+import Compute.Report
+import Compute.Leduc
+import Cast
+import Cast.Statement
 open Lean Meta Elab Command
 
 def kindOf (env : Environment) (ci : ConstantInfo) : MetaM String := do
@@ -22,9 +28,10 @@ def kindOf (env : Environment) (ci : ConstantInfo) : MetaM String := do
     | .abbrev => return "abbrev"
     | _       => return "def"
 
+/-- The atlas covers mccfr's `Mccfr` and nlhe's `Compute` and `Cast` (§15, computing it). -/
 def inMccfr (env : Environment) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with
-  | some idx => (`Mccfr).isPrefixOf env.header.moduleNames[idx.toNat]!
+  | some idx => [`Mccfr, `Compute, `Cast].any (·.isPrefixOf env.header.moduleNames[idx.toNat]!)
   | none     => false
 
 /-- Constants an expression reaches, looking through compiler-generated auxiliaries. -/
