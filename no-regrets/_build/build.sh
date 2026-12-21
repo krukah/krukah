@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Build the mccfr atlas into no-regrets/{atlas.html,data.json}, from a checkout of krukah/nlhe: its workspace
-# holds mccfr's theory (as a dependency, in .lake/packages/mccfr) and nlhe's program and cast proofs (§15).
+# Build the mccfr atlas into no-regrets/{atlas.html,data.json}, from a checkout of krukah/nlhe: its workspace holds
+# mccfr's theory (as a dependency, in .lake/packages/mccfr) and nlhe's program and cast proofs (§15). The Pages
+# workflow runs this on every deploy; the output is not committed.
 # Usage: no-regrets/_build/build.sh [path to nlhe, default ../nlhe]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

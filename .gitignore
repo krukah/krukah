@@ -5,3 +5,7 @@ _site/
 vendor/
 Gemfile.lock
 __pycache__/
+
+# Built by the Pages workflow (no-regrets/_build/build.sh).
+/no-regrets/atlas.html
+/no-regrets/data.json

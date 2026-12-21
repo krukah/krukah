@@ -1,7 +1,8 @@
 name: Pages
 
-# The site, plus krukah/mccfr's API docs at /mccfr/docs/. mccfr's Docs workflow publishes them as the
-# docs.tar.gz asset of its `docs` release; this build fetches the latest one. The daily run picks up new docs.
+# The site, plus krukah/mccfr's API docs at /mccfr/docs/ and the proof atlas at /no-regrets/atlas.html.
+# mccfr's Docs workflow publishes the docs as the docs.tar.gz asset of its `docs` release; this build fetches the
+# latest one. The atlas is built here from krukah/nlhe at the latest krukah/mccfr. The daily run picks up both.
 on:
   push:
     branches: [master]
@@ -21,8 +22,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  atlas:
+    name: Proof Atlas
+    runs-on: ubuntu-latest
+    steps:
+      # The runner's 14 GB fill up restoring Mathlib's cache; drop the preinstalled toolchains Lean never uses.
+      - name: Free Disk Space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      - name: Check Out
+        uses: actions/checkout@v7
+      - name: Check Out nlhe
+        uses: actions/checkout@v7
+        with:
+          repository: krukah/nlhe
+          path: nlhe
+      - name: Install Lean
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: nlhe
+          auto-config: false
+          use-github-cache: false
+      # nlhe follows mccfr's master; take its latest commit rather than nlhe's pin, so the atlas is current.
+      - name: Take mccfr's Latest Commit
+        working-directory: nlhe
+        run: lake update mccfr
+      - name: Build the Atlas
+        run: no-regrets/_build/build.sh nlhe
+      - name: Upload the Atlas
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas
+          path: |
+            no-regrets/atlas.html
+            no-regrets/data.json
+
   build:
     name: Build
+    needs: atlas
+    # The site still ships if the atlas fails to build: it keeps the atlas it has live.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Check Out
@@ -41,12 +79,24 @@ jobs:
           mkdir -p _site/mccfr/docs
           curl -fsSL https://github.com/krukah/mccfr/releases/download/docs/docs.tar.gz | tar -xz -C _site/mccfr/docs
           printf '%s\n' '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/no-regrets/"><link rel="canonical" href="https://krukah.com/no-regrets/">' > _site/mccfr/index.html
+      - name: Download the Atlas
+        if: ${{ needs.atlas.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: atlas
+          path: _site/no-regrets
+      - name: Keep the Live Atlas
+        if: ${{ needs.atlas.result != 'success' }}
+        run: |
+          mkdir -p _site/no-regrets
+          for f in atlas.html data.json; do curl -fsSL "https://krukah.com/no-regrets/$f" -o "_site/no-regrets/$f"; done
       - name: Upload the Site
         uses: actions/upload-pages-artifact@v3
 
   deploy:
     name: Deploy
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
