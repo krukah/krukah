@@ -9,7 +9,7 @@ out="$site/no-regrets"
 mkdir -p "$out"
 raw="$(mktemp)"
 trap 'rm -f "$raw"' EXIT
-(cd "$mccfr" && lake build Mccfr && lake env lean "$here/Extract.lean") | grep "^\[" > "$raw"  # linters may print warnings around the JSON
+(cd "$mccfr" && lake build Mccfr && lake env lean "$here/Extract.lean") | grep "^\[" >"$raw" # linters may print warnings around the JSON
 python3 "$here/build.py" "$mccfr" "$raw" "$out/data.json"
 # index.html is a page body for the artifact host, which adds the document shell; a plain host needs it here.
 # The site's skin (krukah.html) swaps the fonts for IBM Plex and the palettes for its own.
@@ -19,5 +19,5 @@ plex='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,5
   printf '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
   sed "s#https://fonts.googleapis.com/css2?[^\"]*#$plex#" "$here/index.html"
   cat "$here/krukah.html"
-} > "$out/atlas.html"
+} >"$out/atlas.html"
 echo "wrote $out/atlas.html and $out/data.json"

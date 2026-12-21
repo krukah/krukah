@@ -22,12 +22,16 @@ concurrency:
 
 jobs:
   build:
+    name: Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - name: Check Out
+        uses: actions/checkout@v7
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
       # The same Jekyll and plugins as the classic GitHub Pages build.
-      - uses: actions/jekyll-build-pages@v1
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
@@ -37,14 +41,17 @@ jobs:
           mkdir -p _site/mccfr/docs
           curl -fsSL https://github.com/krukah/mccfr/releases/download/docs/docs.tar.gz | tar -xz -C _site/mccfr/docs
           printf '%s\n' '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/no-regrets/"><link rel="canonical" href="https://krukah.com/no-regrets/">' > _site/mccfr/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload the Site
+        uses: actions/upload-pages-artifact@v3
 
   deploy:
+    name: Deploy
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to Pages
+        id: deployment
         uses: actions/deploy-pages@v4

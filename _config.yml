@@ -20,3 +20,6 @@ permalink: /:title/
 defaults:
   - scope: { type: posts }
     values: { layout: post, plate: rosette }
+
+# Repo tooling, not pages.
+exclude: [flake.nix, flake.lock]
