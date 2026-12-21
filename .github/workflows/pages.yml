@@ -1,0 +1,50 @@
+name: Pages
+
+# The site, plus krukah/mccfr's API docs at /mccfr/docs/. mccfr's Docs workflow publishes them as the
+# docs.tar.gz asset of its `docs` release; this build fetches the latest one. The daily run picks up new docs.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [mccfr-docs]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # The same Jekyll and plugins as the classic GitHub Pages build.
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Add mccfr's API docs
+        run: |
+          sudo chown -R "$(id -u)" _site
+          mkdir -p _site/mccfr/docs
+          curl -fsSL https://github.com/krukah/mccfr/releases/download/docs/docs.tar.gz | tar -xz -C _site/mccfr/docs
+          printf '%s\n' '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/no-regrets/"><link rel="canonical" href="https://krukah.com/no-regrets/">' > _site/mccfr/index.html
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
