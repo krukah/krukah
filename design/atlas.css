@@ -1,0 +1,7 @@
+/* krukah — the atlas palette, generated from tokens.json by build.py; do not edit. */
+:root {
+  --font-text: Newsreader, Georgia, "Times New Roman", serif;
+  --font-code: "Fragment Mono", ui-monospace, Menlo, monospace;
+  --light-paper: #fafafa; --light-ink: #111111; --light-ink-2: #4d4d4d; --light-ink-3: #6b6b6b; --light-rule: #d9d9d9; --light-wash: #f0f0f0; --light-thumb: #a8a8a8; --light-a-matching: #065091; --light-a-normal: #0d5c5a; --light-a-tree: #096125; --light-a-cfr: #6e4604; --light-a-lottery: #812a5a; --light-a-extensive: #892a24;
+  --dark-paper: #000000; --dark-ink: #f2f2f2; --dark-ink-2: #a8a8a8; --dark-ink-3: #767676; --dark-rule: #262626; --dark-wash: #0a0a0a; --dark-thumb: #3d3d3d; --dark-a-matching: #b6d8ff; --dark-a-normal: #94e5e2; --dark-a-tree: #b1e3b7; --dark-a-cfr: #f6cc9a; --dark-a-lottery: #febfdc; --dark-a-extensive: #fcc5bd;
+}

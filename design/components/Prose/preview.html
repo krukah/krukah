@@ -1,0 +1,11 @@
+<!-- @dsCard group="Writing" height=420 -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"></head><body>
+<div class="wrap"><article class="prose" style="padding-top:1rem">
+<p>Regret matching plays each action in proportion to how much it <a href="#">wishes it had</a> played it. Summed over rounds, the average strategy converges.</p>
+<h2>The bound</h2>
+<p>After <code>T</code> epochs the exploitability is at most a constant over the square root of <code>T</code>.</p>
+<blockquote><p>Zero exactly at Nash.</p></blockquote>
+<pre><code><span class="highlight"><span class="k">theorem</span> <span class="n">isNash_averageStrategy</span> <span class="o">:</span> <span class="n">exploit</span> <span class="n">σ</span> <span class="o">≤</span> <span class="m">2</span> <span class="o">*</span> <span class="n">B</span> <span class="c">-- Zinkevich 2007</span></span></code></pre>
+<table><thead><tr><th>RESULT</th><th>THEOREM</th></tr></thead><tbody><tr><td>CFR is ε-Nash</td><td>isNash_averageStrategy</td></tr></tbody></table>
+</article></div>
+</body></html>

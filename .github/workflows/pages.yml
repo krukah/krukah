@@ -78,6 +78,9 @@ jobs:
           sudo chown -R "$(id -u)" _site
           mkdir -p _site/mccfr/docs
           curl -fsSL https://github.com/krukah/mccfr/releases/download/docs/docs.tar.gz | tar -xz -C _site/mccfr/docs
+          # The design system's skin goes in front of doc-gen4's stylesheet (design/docgen.css, from design/build.py).
+          cat design/docgen.css _site/mccfr/docs/style.css >_site/mccfr/docs/style.css.new
+          mv _site/mccfr/docs/style.css.new _site/mccfr/docs/style.css
           printf '%s\n' '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/no-regrets/"><link rel="canonical" href="https://krukah.com/no-regrets/">' > _site/mccfr/index.html
       - name: Download the Atlas
         if: ${{ needs.atlas.result == 'success' }}

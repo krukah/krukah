@@ -1,0 +1,94 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T19:10:00Z"
+ },
+ "title": "krukah",
+ "namespace": "Krukah",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Plates",
+  "Marks"
+ ],
+ "assetGroups": {
+  "Plates": {
+   "name": "Plates",
+   "tile": "m",
+   "order": [
+    "rosette.svg",
+    "tree.svg",
+    "lattice.svg",
+    "compass.svg",
+    "candles.svg",
+    "novig.svg"
+   ],
+   "files": {
+    "rosette.svg": {
+     "name": "rosette.svg",
+     "blob": "9280d1189d6633d482d36b20a69d3c0b",
+     "size": 1473,
+     "type": "image/svg+xml"
+    },
+    "tree.svg": {
+     "name": "tree.svg",
+     "blob": "6d8401f62332267c8b694e0b23b3485c",
+     "size": 1215,
+     "type": "image/svg+xml"
+    },
+    "lattice.svg": {
+     "name": "lattice.svg",
+     "blob": "0e5c7b37cded4d561b9e9b5f94a0509f",
+     "size": 954,
+     "type": "image/svg+xml"
+    },
+    "compass.svg": {
+     "name": "compass.svg",
+     "blob": "23de709da6e5b86b7172302bc9a9bba6",
+     "size": 1308,
+     "type": "image/svg+xml"
+    },
+    "candles.svg": {
+     "name": "candles.svg",
+     "blob": "a9f0c5c0e1620b768887b8dfca4f164b",
+     "size": 2107,
+     "type": "image/svg+xml"
+    },
+    "novig.svg": {
+     "name": "novig.svg",
+     "blob": "9958d74cb12900d5f8e727d6dc5307e3",
+     "size": 705,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Marks": {
+   "name": "Marks",
+   "tile": "s",
+   "order": [
+    "favicon.svg"
+   ],
+   "files": {
+    "favicon.svg": {
+     "name": "favicon.svg",
+     "blob": "fa8e6ba889a3dcdd87a0fc2430126f8f",
+     "size": 347,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Kelechi",
+  "at": "2026-12-21T21:00:00Z",
+  "via": "Claude Code",
+  "note": "Fragment Mono + Newsreader; one weight for the mono (font-synthesis off). Source of truth moved to krukah/design/."
+ }
+}

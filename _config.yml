@@ -21,5 +21,16 @@ defaults:
   - scope: { type: posts }
     values: { layout: post, plate: rosette }
 
-# Repo tooling, not pages.
-exclude: [flake.nix, flake.lock]
+# Repo tooling, not pages. design/ is the design system: the site serves its tokens.css, krukah.css and
+# tokens.json; the rest is its source and the design-system artifact's files.
+exclude:
+  - flake.nix
+  - flake.lock
+  - design/README.md
+  - design/build.py
+  - design/preview.css
+  - design/atlas.css
+  - design/docgen.css
+  - design/design-system.json
+  - design/components
+  - design/assets
