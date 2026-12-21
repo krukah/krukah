@@ -1,0 +1,365 @@
+/* krukah.css: the site's stylesheet. Colours, faces and lengths come from tokens.css, generated from
+   tokens.json (dark first; [data-theme="light"] on <html> flips it). Edit tokens.json for values, this file for
+   rules; build.py regenerates the rest. */
+*{box-sizing:border-box}
+/* anchors land below the sticky bar. Fragment Mono has one weight: never fake a bold (the widgets ask for
+   600/700; Newsreader has a real 600 and keeps it). */
+html{-webkit-text-size-adjust:100%; scroll-padding-top:var(--bar-offset); font-synthesis-weight:none}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-ui); font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--sel-bg); color:var(--sel-fg)}
+img{max-width:100%; height:auto}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--hot); outline-offset:2px}
+
+main{position:relative; overflow-x:clip}
+.wrap{position:relative; max-width:var(--wrap); margin:0 auto; padding:0 1.5rem}
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:1rem; top:.6rem; z-index:10; background:var(--bg2);
+  border:1px solid var(--hot); padding:.4rem .7rem; color:var(--ink)}
+
+/* ── plates ─────────────────────────────────────────────────────────────
+   Every post carries its own line figure. Strokes do not scale with the
+   drawing, so one plate reads the same at 44px and at 200px. */
+.plate{display:block; width:44px; flex:0 0 auto}
+.plate svg{display:block; width:100%; height:auto; overflow:visible}
+.plate .p-l,.plate .p-f,.plate .p-h,.plate .p-j{
+  fill:none; stroke-width:1; vector-effect:non-scaling-stroke;
+  transition:stroke 140ms;
+}
+.plate .p-l{stroke:var(--line)}
+.plate .p-f{stroke:var(--faint)}
+.plate .p-h{stroke:var(--hot); stroke-width:1.3}
+.plate .p-j{stroke:var(--hot); stroke-width:.9}
+.plate .p-d{fill:var(--hot); stroke:none}
+.plate .p-s{fill:var(--line); stroke:var(--line); stroke-width:1;
+  vector-effect:non-scaling-stroke}
+.plate .p-w{stroke-width:2}
+.plate--lg{width:150px}
+.plate--lg .p-l,.plate--lg .p-f{stroke-width:1.1}
+.plate--lg .p-h{stroke-width:1.5}
+.plate--lg .p-j{stroke-width:1}
+.plate--lg .p-w{stroke-width:3}
+
+/* ── top bar ──────────────────────────────────────────────────────────── */
+/* The bar stays at the top of the window; it carries the stock's colour so the page scrolls under it. */
+.top{position:sticky; top:0; z-index:10; background:var(--bg)}
+.top .wrap{display:flex; justify-content:space-between; align-items:center;
+  gap:1rem; flex-wrap:wrap; padding-top:1.1rem; padding-bottom:1.1rem;
+  border-bottom:1px solid var(--line); font-size:12px; letter-spacing:.05em}
+.top a{text-decoration:none; color:var(--dim);
+  border-bottom:1px solid transparent; padding-bottom:2px}
+.top a:hover{color:var(--hot); border-bottom-color:var(--hot)}
+.top__me{color:var(--faint)}
+.top__me a{color:var(--faint)}
+.top nav{display:flex; gap:1.4rem; align-items:center}
+.top__flip{appearance:none; background:none; border:0; cursor:pointer;
+  color:var(--dim); padding:0; display:flex; align-items:center;
+  line-height:0}
+.top__flip svg{display:block; width:14px; height:14px}
+.top__flip:hover{color:var(--hot)}
+.top__flip:focus-visible{outline:1px solid var(--hot); outline-offset:3px}
+.top nav a[aria-current="page"]{color:var(--ink); border-bottom-color:var(--line2)}
+
+/* ── hero ─────────────────────────────────────────────────────────────── */
+.hero{position:relative; padding:3rem 0 2.5rem}
+.hero__word{
+  margin:0; font-weight:400; font-size:clamp(40px,7vw,64px); line-height:.88;
+  letter-spacing:-.035em; color:var(--ink);
+}
+.hero__say{margin:1.6rem 0 0; max-width:var(--measure); font-size:16px;
+  line-height:1.7; color:var(--dim)}
+.hero__say a{color:var(--hot); text-decoration:none;
+  border-bottom:1px solid var(--line2)}
+.hero__say a:hover{border-bottom-color:var(--hot)}
+.hero__meta{display:flex; gap:1.5rem; flex-wrap:wrap; margin:1.5rem 0 0;
+  font-size:11px; letter-spacing:.08em; color:var(--faint)}
+
+/* ── section rules ────────────────────────────────────────────────────── */
+.band{margin:3rem 0 1rem; scroll-margin-top:1.5rem; display:flex;
+  align-items:center; gap:.75rem; font-size:11px; font-weight:400;
+  letter-spacing:.16em; color:var(--faint)}
+.band::before{content:""; width:1px; height:8px; background:var(--line2);
+  flex:0 0 auto}
+.band::after{content:""; flex:1; height:8px;
+  border-bottom:1px solid var(--line); border-right:1px solid var(--line2)}
+
+/* ── lists: projects and posts ────────────────────────────────────────── */
+.roll{list-style:none; margin:0; padding:0; background:var(--bg)}
+.roll__item{border-bottom:1px solid var(--line)}
+.roll__item:first-child{border-top:1px solid var(--line)}
+.roll__link{
+  display:grid; gap:.25rem 1.1rem; align-items:center; padding:.9rem .5rem;
+  text-decoration:none; color:var(--ink);
+  grid-template-columns:44px 1fr;
+  grid-template-areas:"plate title" ". meta";
+}
+@media(min-width:640px){
+  .roll__link{grid-template-columns:44px 4.5rem 1fr auto;
+    grid-template-areas:"plate when title tag"; align-items:center}
+}
+.roll__link .plate{grid-area:plate}
+.roll__when{grid-area:when; font-size:11px; color:var(--faint);
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+.roll__title{grid-area:title; font-size:15.5px; line-height:1.35}
+.roll__say{display:block; margin-top:.2rem; font-family:var(--font-prose); font-size:13.5px;
+  line-height:1.45; color:var(--dim)}
+.roll__tag{grid-area:tag; font-size:10.5px; letter-spacing:.09em;
+  color:var(--faint); white-space:nowrap}
+.roll__meta{grid-area:meta; display:flex; gap:1rem; font-size:11px;
+  color:var(--faint); letter-spacing:.06em}
+@media(min-width:640px){ .roll__meta{display:none} }
+@media(max-width:639px){ .roll__when,.roll__tag{display:none} }
+.roll__link:hover{background:var(--panel)}
+.roll__link:hover .roll__title{color:var(--hot)}
+.roll__link:hover .p-l{stroke:var(--line2)}
+.roll__link:hover .p-f{stroke:var(--dim)}
+.roll--bare .roll__link{grid-template-columns:44px 1fr; grid-template-areas:"plate title"}
+.roll__link:focus-visible{outline:1px solid var(--hot); outline-offset:-1px}
+
+/* ── post page ────────────────────────────────────────────────────────── */
+/* A compact header, the same over the writing and the interactive: a small plate beside the title, the description,
+   then one bar of meta on the left and the writing / interactive switch on the right. The bar's rule runs the width
+   of the top bar's rule, out into the page gutter, and the switch's tabs stand on it. */
+.post__head{padding-top:2rem}
+.post__id{display:flex; align-items:center; gap:1.1rem}
+.post__id .plate{width:56px}
+.post__title{margin:0; font-family:var(--font-prose); font-weight:600;
+  font-size:clamp(25px,3.6vw,34px); line-height:1.12; letter-spacing:-.015em;
+  text-wrap:balance}
+.post__sub{margin:.9rem 0 0; font-size:14px; color:var(--dim); line-height:1.6;
+  max-width:var(--measure)}
+.post__bar{display:flex; justify-content:space-between; align-items:flex-end; gap:.5rem 1.5rem; flex-wrap:wrap;
+  margin:1.1rem -1.5rem 0; padding:0 1.5rem; border-bottom:1px solid var(--line)}
+.post__meta{display:flex; gap:1.25rem; flex-wrap:wrap; padding-bottom:.8rem;
+  font-size:11px; letter-spacing:.08em; color:var(--faint);
+  font-variant-numeric:tabular-nums}
+
+/* Prose runs the full width of the page; the larger size keeps a line near 75 characters. */
+.prose{font-family:var(--font-prose); font-size:clamp(17.5px, 2.4vw, 19.5px); line-height:1.7;
+  padding:2.5rem 0 0; color:var(--ink)}
+.prose :where(p){margin:0}
+.prose > * + *{margin-top:1.15rem}
+.prose a{color:var(--hot); text-decoration:none;
+  border-bottom:1px solid var(--line2)}
+.prose a:hover{border-bottom-color:var(--hot)}
+.prose h2,.prose h3{font-family:var(--font-ui); font-weight:400; line-height:1.3;
+  letter-spacing:-.005em; margin-top:2.5rem}
+.prose > :first-child{margin-top:0}
+.prose h2{font-size:17px}
+.prose h3{font-size:15px; color:var(--dim)}
+.prose ul,.prose ol{margin-top:1.15rem; padding-left:1.4rem}
+.prose li + li{margin-top:.4rem}
+.prose li::marker{color:var(--faint)}
+.prose blockquote{margin:1.6rem 0; padding:0 0 0 1.1rem;
+  border-left:1px solid var(--hot); color:var(--dim); font-style:italic}
+.prose blockquote p + p{margin-top:.8rem}
+.prose hr{border:0; border-top:1px solid var(--line); margin:2.25rem 0}
+.prose code{font-family:var(--font-code); font-size:.84em; color:var(--green);
+  background:var(--panel); padding:.1em .35em; border:1px solid var(--line)}
+.prose pre{margin:1.6rem 0; padding:1rem 1.1rem; overflow-x:auto;
+  background:var(--panel); border:1px solid var(--line);
+  font-family:var(--font-code); font-size:13px; line-height:1.62}
+.prose pre code{background:none; border:0; padding:0; color:var(--ink);
+  font-size:inherit}
+/* The interactive: a post names one in front matter (interactive: name, from _includes/interactive/name.html) and
+   the layout sets it after the text, outside the page column, so it runs the width of the window. It is a figure
+   (.bleed, an iframe such as the proof atlas in /no-regrets/) or a stage of widgets (.stage, the workbench in
+   /redex/). An iframe is at least a window tall; the page inside may ask for more. */
+.piece{margin-top:2.25rem; border-top:1px solid var(--line)}
+.piece > .bleed{display:block; width:100%; height:100dvh; border:0}
+/* A stage is four panels, two by two and ruled like a drafting sheet, split 3:2: rules beside examples, then the workbench
+   beside its graph. Narrower, the panels stack in that order. */
+.piece > .stage{display:grid; grid-template-columns:minmax(0, 1fr); align-content:start; min-height:100dvh; font-size:14px}
+.stage > .redex{margin:0; padding:1.5rem; align-content:start; border-top:1px solid var(--line)}
+.stage > .redex:first-child{border-top:0}
+@media(min-width:1100px){
+  .piece > .stage{grid-template-columns:minmax(0, 3fr) minmax(0, 2fr)}
+  .stage > .redex:nth-child(2){border-top:0}
+  .stage > .redex:nth-child(odd){border-right:1px solid var(--line)}
+}
+/* The writing / interactive switch leads the bar under the header; the date and tag close it. Without script there
+   is no switch and the page shows both: the text, then the interactive. */
+.view{display:none}
+[data-view] .view{display:flex; gap:1.75rem; font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+.view a{color:var(--faint); text-decoration:none; padding:0 0 .8rem; margin-bottom:-1px;
+  border-bottom:1px solid transparent}
+.view a:hover{color:var(--dim)}
+.view a[aria-current]{color:var(--ink); border-bottom-color:var(--hot)}
+.view a:focus-visible{outline:1px solid var(--hot); outline-offset:3px}
+[data-view="writing"] .piece{display:none}
+[data-view="interactive"] :is(.prose, .after, footer){display:none}
+[data-view="interactive"] .piece{margin-top:0; border-top:0}
+/* Inside a stage the workbench's term strip keeps to its column instead of running out to the window. */
+.stage .redex > .rdx-scroll{margin-inline:0; border-inline:1px solid var(--rdx-line)}
+.prose figure{margin:2rem 0}
+.prose figure .plate{width:min(230px,60%); margin:0 auto}
+.prose figcaption{margin-top:.9rem; font-family:var(--font-ui); font-size:11.5px;
+  letter-spacing:.05em; color:var(--faint); text-align:center}
+.prose table{width:100%; border-collapse:collapse; font-family:var(--font-ui);
+  font-size:13px; margin:1.6rem 0}
+.prose th,.prose td{text-align:left; padding:.5rem .6rem;
+  border-bottom:1px solid var(--line)}
+.prose th{font-size:10px; letter-spacing:.12em; color:var(--faint);
+  border-bottom-color:var(--line2)}
+.prose .footnotes{font-size:14px; color:var(--dim)}
+
+.after{display:flex; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;
+  margin-top:3.5rem; padding-top:1.1rem; border-top:1px solid var(--line);
+  font-size:12px}
+.after a{color:var(--dim); text-decoration:none; max-width:20rem}
+.after a:hover{color:var(--hot)}
+.after b{display:block; font-weight:400; font-size:10px; letter-spacing:.12em;
+  color:var(--faint); margin-bottom:.3rem}
+.after__next{text-align:right; margin-left:auto}
+
+/* ── register pages ─────────────────────────────────────────────────────
+   /about/ is a list of facts, not an essay: mono, full width, headings as
+   banded rules, entries on hairlines. */
+.hero--reg{display:grid; gap:2rem; grid-template-columns:1fr;
+  align-items:center}
+@media(min-width:720px){
+  .hero--reg{grid-template-columns:minmax(0,1fr) 144px; gap:2.5rem}
+}
+.hero--reg .plate{width:144px; justify-self:start}
+@media(min-width:720px){ .hero--reg .plate{justify-self:end} }
+
+.prose--reg{max-width:none; font-family:var(--font-ui); font-size:14px;
+  padding-top:1.5rem}
+.prose--reg h2{display:flex; align-items:center; gap:.75rem;
+  margin:2.75rem 0 0; font-family:var(--font-ui); font-size:11px;
+  font-weight:400; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--faint)}
+.prose--reg h2::before{content:""; flex:0 0 auto; width:1px; height:8px;
+  background:var(--line2)}
+.prose--reg h2::after{content:""; flex:1; height:8px;
+  border-bottom:1px solid var(--line); border-right:1px solid var(--line2)}
+.prose--reg ul{position:relative; list-style:none; margin:1rem 0 0;
+  padding:0; background:var(--bg);
+  border-left:1px solid var(--line); border-right:1px solid var(--line)}
+.prose--reg ul::before,.prose--reg ul::after{content:""; position:absolute;
+  width:12px; height:12px; border:1px solid var(--line2)}
+.prose--reg ul::before{top:-1px; left:-1px; border-right:0; border-bottom:0}
+.prose--reg ul::after{bottom:-1px; right:-1px; border-left:0; border-top:0}
+.prose--reg li{margin:0; padding:.72rem 1rem;
+  border-bottom:1px solid var(--line); line-height:1.5}
+.prose--reg li:first-child{border-top:1px solid var(--line)}
+.prose--reg li + li{margin-top:0}
+.prose--reg .ref{display:block; margin-top:.3rem; font-size:12px;
+  color:var(--faint)}
+.prose--reg hr{margin:2.75rem 0 1.25rem}
+.prose--reg p{max-width:var(--measure); font-size:12.5px; line-height:1.85;
+  color:var(--faint)}
+
+/* ── rouge ────────────────────────────────────────────────────────────── */
+.highlight .c,.highlight .c1,.highlight .cm,.highlight .cs{color:var(--faint);
+  font-style:italic}
+.highlight .k,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,
+.highlight .kt,.highlight .kc{color:var(--hot)}
+.highlight .s,.highlight .s1,.highlight .s2,.highlight .sb,.highlight .sc,
+.highlight .sd,.highlight .se,.highlight .sh,.highlight .si,.highlight .sx,
+.highlight .sr{color:var(--green)}
+.highlight .n,.highlight .na,.highlight .nb,.highlight .nc,.highlight .nf,
+.highlight .nn,.highlight .nv{color:var(--ink)}
+.highlight .m,.highlight .mi,.highlight .mf,.highlight .mh,.highlight .mo,
+.highlight .il{color:var(--violet)}
+.highlight .o,.highlight .ow,.highlight .p{color:var(--dim)}
+
+/* ── footer: one line under a rule ────────────────────────────────────── */
+.foot{margin-top:4rem}
+.foot .wrap{display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; padding-top:1.1rem;
+  padding-bottom:3rem; border-top:1px solid var(--line); font-size:11.5px;
+  letter-spacing:.03em; color:var(--faint)}
+.foot a{color:var(--dim); text-decoration:none}
+.foot a:hover{color:var(--hot)}
+
+/* ── Redex widgets (redex/crates/widgets/redex.css). The widgets colour and set type only through --rdx-*;
+   these point every one at this system, so the widgets follow the palette and flip with the theme. */
+:root{
+  --rdx-bg:var(--panel); --rdx-sunk:var(--bg2); --rdx-box2:var(--bg2);
+  --rdx-ink:var(--ink); --rdx-muted:var(--dim); --rdx-line:var(--line);
+  --rdx-node:var(--line2); --rdx-hover:var(--panel); --rdx-accent:var(--hot);
+  --rdx-danger:var(--danger);
+  --rdx-text-font:var(--font-ui); --rdx-code-font:var(--font-code);
+  --rdx-alpha:var(--rule-alpha); --rdx-beta:var(--rule-beta); --rdx-eta:var(--rule-eta);
+  --rdx-delta:var(--rule-delta); --rdx-zeta:var(--rule-zeta); --rdx-iota:var(--rule-iota);
+  --rdx-proj:var(--rule-proj);
+  --rdx-h0:var(--binder-0); --rdx-h1:var(--binder-1); --rdx-h2:var(--binder-2);
+  --rdx-h3:var(--binder-3); --rdx-h4:var(--binder-4); --rdx-h5:var(--binder-5);
+  --rdx-s1:var(--mark-1); --rdx-s1-edge:var(--mark-1-edge); --rdx-s2:var(--mark-2); --rdx-s2-edge:var(--mark-2-edge);
+  --rdx-s3:var(--mark-3); --rdx-s3-edge:var(--mark-3-edge); --rdx-s4:var(--mark-4); --rdx-s4-edge:var(--mark-4-edge);
+}
+
+/* ── Category nodes (robopoker type-map / networks @4ff773c), recoloured from the one ramp:
+   fill, line and ink of a hue. Slate (robopoker's 'policy') is the neutral. Corners squared. */
+.node{display:inline-flex; flex-direction:column; gap:1px; padding:8px 10px 9px; border:1.5px solid; border-radius:var(--radius-0); font:13px/1.35 var(--font-ui)}
+.node small{font-size:11px; opacity:.85}
+.cat-red{background:var(--red-fill); border-color:var(--red-line); color:var(--red-ink)}
+.cat-amber{background:var(--amber-fill); border-color:var(--amber-line); color:var(--amber-ink)}
+.cat-green{background:var(--green-fill); border-color:var(--green-line); color:var(--green-ink)}
+.cat-teal{background:var(--teal-fill); border-color:var(--teal-line); color:var(--teal-ink)}
+.cat-blue{background:var(--blue-fill); border-color:var(--blue-line); color:var(--blue-ink)}
+.cat-violet{background:var(--violet-fill); border-color:var(--violet-line); color:var(--violet-ink)}
+.cat-pink{background:var(--pink-fill); border-color:var(--pink-line); color:var(--pink-ink)}
+.cat-slate{background:var(--panel); border-color:var(--line2); color:var(--ink)}
+.legend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--dim)}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend .sw{width:18px; height:12px; border:1.5px solid}
+.legend .ln{width:18px; height:0; border-top:2px solid}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;
+    transition-duration:.01ms !important}
+}
+
+/* preview.css: widget controls for the design-system cards only, excerpted from redex.css so the cards
+   render without loading the widgets. Sites load the real redex.css; never ship this file. */
+.redex{display:grid; gap:.75rem; min-width:0; color:var(--rdx-ink); font-family:var(--rdx-text-font); font-size:14px; line-height:1.45}
+.redex *,.redex *::before,.redex *::after{box-sizing:border-box}
+.redex code{font-family:var(--rdx-code-font); font-variant-ligatures:none}
+.redex .k-alpha{--rc:var(--rdx-alpha)} .redex .k-beta{--rc:var(--rdx-beta)} .redex .k-eta{--rc:var(--rdx-eta)}
+.redex .k-delta{--rc:var(--rdx-delta)} .redex .k-zeta{--rc:var(--rdx-zeta)} .redex .k-iota{--rc:var(--rdx-iota)}
+.redex .k-proj{--rc:var(--rdx-proj)}
+.redex .rdx-btn{font:600 .9rem/1 var(--rdx-text-font); padding:.5rem .8rem; border:1px solid var(--rdx-line); border-radius:var(--radius-2); background:var(--rdx-bg); color:var(--rdx-ink); cursor:pointer}
+.redex .rdx-btn:hover:not(:disabled){background:var(--rdx-hover)}
+.redex .rdx-btn.primary{border-color:var(--rdx-accent); color:var(--rdx-accent)}
+.redex .rdx-btn.primary:hover:not(:disabled){background:var(--rdx-accent); color:var(--rdx-bg)}
+.redex .rdx-btn:disabled{opacity:.4; cursor:default}
+.redex .rdx-btn:focus-visible,.redex .rdx-pill:focus-visible{outline:2px solid var(--rdx-accent); outline-offset:2px}
+.redex .rdx-controls{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.redex .rdx-pills{display:flex; flex-wrap:wrap; gap:.4rem}
+.redex .rdx-pill{all:unset; cursor:pointer; padding:.3rem .65rem; border:1px solid var(--rdx-line); border-radius:var(--radius-2); font-size:.9rem}
+.redex .rdx-pill:hover{background:var(--rdx-hover)}
+.redex .rdx-pill.on{border-color:var(--rdx-ink); font-weight:600}
+.redex .rdx-toggle{display:inline-flex; gap:.35rem; align-items:center; font-size:.9rem; cursor:pointer; user-select:none}
+.redex .rdx-toggle input{accent-color:var(--rdx-accent); margin:0}
+.redex .rdx-tabs{display:flex; gap:1.2rem; border-bottom:1px solid var(--rdx-line)}
+.redex .rdx-tab{all:unset; cursor:pointer; padding:.3rem 0; margin-bottom:-1px; font-weight:700; font-size:.95rem; color:var(--rdx-muted); border-bottom:2px solid transparent}
+.redex .rdx-tab.on{color:var(--rdx-ink); border-bottom-color:var(--rdx-accent)}
+.redex .rdx-tab:focus-visible{outline:2px solid var(--rdx-accent); outline-offset:2px}
+.redex .rdx-deck{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:.5rem}
+.redex .rdx-tile{all:unset; box-sizing:border-box; display:grid; row-gap:.15rem; padding:.35rem .35rem .45rem; border:1px solid var(--rdx-line); background:var(--rdx-bg); cursor:pointer}
+.redex .rdx-tile:hover{border-color:var(--rdx-node)}
+.redex .rdx-tile:focus-visible{outline:2px solid var(--rdx-accent); outline-offset:1px}
+.redex .rdx-tile.on{border-color:var(--rc,var(--rdx-accent)); box-shadow:inset 0 0 0 1px var(--rc,var(--rdx-accent))}
+.redex .rdx-tile b{font-size:.88rem; line-height:1.25; margin-top:.2rem}
+.redex .rdx-tile .rdx-sub{font-size:.76rem; line-height:1.25; min-height:2.5em; color:var(--rdx-muted)}
+.redex .rdx-tile code{font-size:.72rem; line-height:1.3; color:var(--rdx-muted); overflow-wrap:anywhere}
+.redex .rdx-tile.on code{color:var(--rdx-ink)}
+.redex .rdx-face{display:grid; place-items:center; aspect-ratio:120/46; background:var(--rdx-sunk); font:700 1.5rem/1 var(--rdx-code-font); color:var(--rc)}
+.redex .rm{display:inline-block; font:700 .62em/1 var(--rdx-code-font); color:var(--rc)}
+.redex .rdx-badge{display:inline-block; font:700 .72rem/1 var(--rdx-code-font); padding:.15em .32em; border-radius:var(--radius-2); border:1px solid var(--rc); background:var(--rdx-bg); color:var(--rc)}
+.redex .rdx-badge.hot{background:var(--rc); color:var(--rdx-bg)}
+.redex .mv{font-style:italic; font-weight:700; padding:0 .28em; border-radius:var(--radius-1); background:var(--slot); box-shadow:inset 0 -1.5px 0 var(--slot-edge)}
+.redex .s1{--slot:var(--mark-1); --slot-edge:var(--mark-1-edge)} .redex .s2{--slot:var(--mark-2); --slot-edge:var(--mark-2-edge)}
+.redex .s3{--slot:var(--mark-3); --slot-edge:var(--mark-3-edge)} .redex .s4{--slot:var(--mark-4); --slot-edge:var(--mark-4-edge)}
+.redex .rb{font-weight:700; font-style:italic; color:var(--hue); padding:0 .1em}
+.redex .h0{--hue:var(--binder-0)} .redex .h1{--hue:var(--binder-1)} .redex .h2{--hue:var(--binder-2)}
+.redex .h3{--hue:var(--binder-3)} .redex .h4{--hue:var(--binder-4)} .redex .h5{--hue:var(--binder-5)}
+.redex .rdx-tip{position:relative; max-width:min(34rem,92%); padding:.5rem .65rem; background:var(--rdx-bg); border:1px solid var(--rdx-ink); box-shadow:var(--shadow-tip); font-size:.85rem}
+.redex .rdx-tip-meta{color:var(--rdx-muted); margin-bottom:.2rem}
+.redex .rdx-tip-meta b{color:var(--rdx-ink)}
+

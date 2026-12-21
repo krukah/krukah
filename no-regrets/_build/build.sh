@@ -15,12 +15,16 @@ trap 'rm -f "$raw"' EXIT
 (cd "$nlhe" && lake build Mccfr Compute Cast +Cast.Statement && lake env lean "$here/Extract.lean") | grep "^\[" >"$raw" # linters may print warnings around the JSON
 python3 "$here/build.py" "$mccfr" "$nlhe" "$raw" "$out/data.json"
 # index.html is a page body for the artifact host, which adds the document shell; a plain host needs it here.
-# The site's skin (krukah.html) swaps the fonts for IBM Plex and the palettes for its own.
-plex='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400\&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400\&display=swap'
+# The site's skin swaps the fonts and palettes for the design system's: design/atlas.css (generated from
+# design/tokens.json by design/build.py), then krukah.html.
+fonts='https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1\&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800\&display=swap'
 {
   printf '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
   printf '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-  sed "s#https://fonts.googleapis.com/css2?[^\"]*#$plex#" "$here/index.html"
+  sed "s#https://fonts.googleapis.com/css2?[^\"]*#$fonts#" "$here/index.html"
+  printf '<style>\n'
+  cat "$site/design/atlas.css"
+  printf '</style>\n'
   cat "$here/krukah.html"
 } >"$out/atlas.html"
 echo "wrote $out/atlas.html and $out/data.json"

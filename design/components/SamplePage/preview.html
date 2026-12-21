@@ -1,0 +1,199 @@
+<!-- @dsCard group="Pages" page height=3000 width=1100 subtitle="A project page built only from this system, with a typeface switcher (Fragment Mono and Newsreader by default)" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Fragment+Mono:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Sometype+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Spectral:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+html{font-synthesis-weight:none}
+/* specimen control: not part of the design */
+.spec{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;padding:.55rem 1.5rem;border-bottom:1px dashed var(--line2);
+  font:11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--faint);background:var(--bg2)}
+.spec b{font-weight:600;color:var(--dim)}
+.spec button{all:unset;cursor:pointer;color:var(--faint);border-bottom:1px solid transparent;padding-bottom:1px}
+.spec button:hover{color:var(--dim)}
+.spec button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--hot)}
+.spec button:focus-visible{outline:1px solid var(--hot);outline-offset:3px}
+.spec small{margin-left:auto;letter-spacing:.04em}
+/* page: code keeps its own face when the interface face is proportional */
+.prose code,.prose pre,.code{font-family:var(--font-code)}
+.hero--reg .hero__word{font-size:clamp(40px,7vw,64px)}
+.figure{margin:1.25rem 0 0}
+.chart,.graph{display:block;width:100%;height:auto;overflow:visible}
+.gl{stroke:var(--line);stroke-width:1;stroke-dasharray:1 4}
+.axl{stroke:var(--line2);stroke-width:1}
+.ax{font:11px var(--font-ui);fill:var(--faint);letter-spacing:.06em}
+.ax.lab{font-size:12px;letter-spacing:0}
+.sl{fill:none;stroke-width:1.5}
+.nd{stroke-width:1.5}
+.nt{font:13px var(--font-ui)}
+.ed{fill:none;stroke:var(--line2);stroke-width:1}
+.ahd{fill:var(--line2)}
+.cap{margin-top:.9rem;font-size:11.5px;letter-spacing:.05em;color:var(--faint)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:baseline}
+.tbl th{font-size:10px;font-weight:400;letter-spacing:.12em;color:var(--faint);border-bottom-color:var(--line2)}
+.tbl td:first-child,.tbl td:last-child{color:var(--dim);white-space:nowrap}
+.tbl code{color:var(--green);font-size:12px}
+.tbl a{color:var(--hot);text-decoration:none;border-bottom:1px solid var(--line2)}
+.redex-box{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--line);background:var(--bg)}
+.term{font-size:16px}
+</style></head><body>
+<div class="spec" role="group" aria-label="Typeface specimen"><b>TYPEFACE</b>
+<button data-f="frag" aria-pressed="true">fragment mono + newsreader</button>
+<button data-f="web2">web 2.0 (system)</button>
+<button data-f="plex">plex</button>
+<button data-f="some">sometype mono + spectral</button>
+<button data-f="courier">courier prime + caslon</button>
+<button data-f="atk">atkinson mono + newsreader</button>
+<small id="specnote">Fragment Mono · Newsreader</small></div>
+
+<header class="top"><div class="wrap"><span class="top__me"><a href="#">kelechi rock ukah</a></span>
+<nav aria-label="Sections"><a href="#" aria-current="page">projects</a><a href="#">writing</a><a href="#">about</a><a href="#">code</a><button type="button" class="top__flip" id="flip" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.6 A6.4 6.4 0 0 1 8 14.4 Z" fill="currentColor"/></svg></button></nav></div></header>
+
+<main><div class="wrap">
+<div class="hero hero--reg"><div>
+<h1 class="hero__word">mccfr</h1>
+<p class="hero__say">A Lean 4 and Mathlib proof that CFR and Monte Carlo CFR converge to Nash equilibrium. Every theorem is restated beside the definitions it names; the proof atlas is at <a href="#">krukah.com/no-regrets</a>.</p>
+<div class="hero__meta"><span>LEAN 4 · MATHLIB</span><span>11 HEADLINE RESULTS</span><span>2026.12</span></div></div>
+<span class="plate plate--lg" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation" focusable="false">
+  <path class="p-l" d="M60 14 L32 44 M60 14 L88 44
+                       M32 44 L18 74 M32 44 L46 74
+                       M88 44 L74 74 M88 44 L102 74
+                       M18 74 L11 104 M18 74 L25 104
+                       M46 74 L39 104 M46 74 L53 104
+                       M74 74 L67 104 M74 74 L81 104
+                       M102 74 L95 104 M102 74 L109 104"/>
+  <path class="p-h" d="M60 14 L32 44 L46 74 L39 104"/>
+  <circle class="p-f" cx="60" cy="14" r="3.2"/>
+  <circle class="p-f" cx="88" cy="44" r="2.6"/>
+  <circle class="p-f" cx="102" cy="74" r="2.2"/>
+  <circle class="p-d" cx="39" cy="104" r="2.4"/>
+</svg>
+</span></div>
+
+<h2 class="band">RESULTS</h2>
+<table class="tbl"><thead><tr><th>DOMAIN</th><th>RESULT</th><th>THEOREM</th><th>SOURCE</th></tr></thead><tbody>
+<tr><td>Extensive</td><td>CFR's average strategy is ε-Nash, ε shrinking as 1/√T</td><td><code>isNash_averageStrategy</code></td><td><a href="#">Zinkevich 2007</a></td></tr>
+<tr><td>Extensive</td><td>MCCFR meets the same bound in expectation</td><td><code>mean_exploit_le</code></td><td><a href="#">Lanctot 2009</a></td></tr>
+<tr><td>Regret</td><td>Regret matching keeps cumulative regret under range·√(|A|T)</td><td><code>cumulativeRegret_le</code></td><td><a href="#">Hart 2000</a></td></tr>
+<tr><td>Game</td><td>A deviation's gain is the sum of its counterfactual advantages</td><td><code>decomposes</code></td><td><a href="#">Zinkevich 2007</a></td></tr>
+<tr><td>CfrPlus</td><td>CFR+ under non-decreasing averaging weights</td><td><code>isNash_averageStrategy_cfrPlus</code></td><td><a href="#">Tammelin 2015</a></td></tr>
+</tbody></table>
+
+<h2 class="band">CONVERGENCE</h2>
+<figure class="figure"><svg class="chart" viewBox="0 0 720 260" role="img" aria-label="Exploitability bound against epochs, log-log, for 2, 10 and 50 actions">
+<line class="axl" x1="56" y1="224" x2="704" y2="224"/><line class="axl" x1="56" y1="16" x2="56" y2="224"/>
+<line class="gl" x1="56.0" y1="16" x2="56.0" y2="224"/><text class="ax" x="56.0" y="240" text-anchor="middle">10⁰</text><line class="gl" x1="218.0" y1="16" x2="218.0" y2="224"/><text class="ax" x="218.0" y="240" text-anchor="middle">10¹</text><line class="gl" x1="380.0" y1="16" x2="380.0" y2="224"/><text class="ax" x="380.0" y="240" text-anchor="middle">10²</text><line class="gl" x1="542.0" y1="16" x2="542.0" y2="224"/><text class="ax" x="542.0" y="240" text-anchor="middle">10³</text><line class="gl" x1="704.0" y1="16" x2="704.0" y2="224"/><text class="ax" x="704.0" y="240" text-anchor="middle">10⁴</text><line class="gl" x1="56" y1="224.0" x2="704" y2="224.0"/><text class="ax" x="48" y="228.0" text-anchor="end">10⁻²</text><line class="gl" x1="56" y1="172.0" x2="704" y2="172.0"/><text class="ax" x="48" y="176.0" text-anchor="end">10⁻¹</text><line class="gl" x1="56" y1="120.0" x2="704" y2="120.0"/><text class="ax" x="48" y="124.0" text-anchor="end">10⁰</text><line class="gl" x1="56" y1="68.0" x2="704" y2="68.0"/><text class="ax" x="48" y="72.0" text-anchor="end">10¹</text><line class="gl" x1="56" y1="16.0" x2="704" y2="16.0"/><text class="ax" x="48" y="20.0" text-anchor="end">10²</text><polyline class="sl" style="stroke:var(--series-4)" points="56.0,96.5 64.1,97.8 72.2,99.1 80.3,100.4 88.4,101.7 96.5,103.0 104.6,104.3 112.7,105.6 120.8,106.9 128.9,108.2 137.0,109.5 145.1,110.8 153.2,112.1 161.3,113.4 169.4,114.7 177.5,116.0 185.6,117.3 193.7,118.6 201.8,119.9 209.9,121.2 218.0,122.5 226.1,123.8 234.2,125.1 242.3,126.4 250.4,127.7 258.5,129.0 266.6,130.3 274.7,131.6 282.8,132.9 290.9,134.2 299.0,135.5 307.1,136.8 315.2,138.1 323.3,139.4 331.4,140.7 339.5,142.0 347.6,143.3 355.7,144.6 363.8,145.9 371.9,147.2 380.0,148.5 388.1,149.8 396.2,151.1 404.3,152.4 412.4,153.7 420.5,155.0 428.6,156.3 436.7,157.6 444.8,158.9 452.9,160.2 461.0,161.5 469.1,162.8 477.2,164.1 485.3,165.4 493.4,166.7 501.5,168.0 509.6,169.3 517.7,170.6 525.8,171.9 533.9,173.2 542.0,174.5 550.1,175.8 558.2,177.1 566.3,178.4 574.4,179.7 582.5,181.0 590.6,182.3 598.7,183.6 606.8,184.9 614.9,186.2 623.0,187.5 631.1,188.8 639.2,190.1 647.3,191.4 655.4,192.7 663.5,194.0 671.6,195.3 679.7,196.6 687.8,197.9 695.9,199.2 704.0,200.5"/><text class="ax lab" style="fill:var(--series-4)" x="700.0" y="193.5" text-anchor="end">|A| = 2</text><polyline class="sl" style="stroke:var(--series-1)" points="56.0,78.3 64.1,79.6 72.2,80.9 80.3,82.2 88.4,83.5 96.5,84.8 104.6,86.1 112.7,87.4 120.8,88.7 128.9,90.0 137.0,91.3 145.1,92.6 153.2,93.9 161.3,95.2 169.4,96.5 177.5,97.8 185.6,99.1 193.7,100.4 201.8,101.7 209.9,103.0 218.0,104.3 226.1,105.6 234.2,106.9 242.3,108.2 250.4,109.5 258.5,110.8 266.6,112.1 274.7,113.4 282.8,114.7 290.9,116.0 299.0,117.3 307.1,118.6 315.2,119.9 323.3,121.2 331.4,122.5 339.5,123.8 347.6,125.1 355.7,126.4 363.8,127.7 371.9,129.0 380.0,130.3 388.1,131.6 396.2,132.9 404.3,134.2 412.4,135.5 420.5,136.8 428.6,138.1 436.7,139.4 444.8,140.7 452.9,142.0 461.0,143.3 469.1,144.6 477.2,145.9 485.3,147.2 493.4,148.5 501.5,149.8 509.6,151.1 517.7,152.4 525.8,153.7 533.9,155.0 542.0,156.3 550.1,157.6 558.2,158.9 566.3,160.2 574.4,161.5 582.5,162.8 590.6,164.1 598.7,165.4 606.8,166.7 614.9,168.0 623.0,169.3 631.1,170.6 639.2,171.9 647.3,173.2 655.4,174.5 663.5,175.8 671.6,177.1 679.7,178.4 687.8,179.7 695.9,181.0 704.0,182.3"/><text class="ax lab" style="fill:var(--series-1)" x="700.0" y="175.3" text-anchor="end">|A| = 10</text><polyline class="sl" style="stroke:var(--series-5)" points="56.0,60.2 64.1,61.5 72.2,62.8 80.3,64.1 88.4,65.4 96.5,66.7 104.6,68.0 112.7,69.3 120.8,70.6 128.9,71.9 137.0,73.2 145.1,74.5 153.2,75.8 161.3,77.1 169.4,78.4 177.5,79.7 185.6,81.0 193.7,82.3 201.8,83.6 209.9,84.9 218.0,86.2 226.1,87.5 234.2,88.8 242.3,90.1 250.4,91.4 258.5,92.7 266.6,94.0 274.7,95.3 282.8,96.6 290.9,97.9 299.0,99.2 307.1,100.5 315.2,101.8 323.3,103.1 331.4,104.4 339.5,105.7 347.6,107.0 355.7,108.3 363.8,109.6 371.9,110.9 380.0,112.2 388.1,113.5 396.2,114.8 404.3,116.1 412.4,117.4 420.5,118.7 428.6,120.0 436.7,121.3 444.8,122.6 452.9,123.9 461.0,125.2 469.1,126.5 477.2,127.8 485.3,129.1 493.4,130.4 501.5,131.7 509.6,133.0 517.7,134.3 525.8,135.6 533.9,136.9 542.0,138.2 550.1,139.5 558.2,140.8 566.3,142.1 574.4,143.4 582.5,144.7 590.6,146.0 598.7,147.3 606.8,148.6 614.9,149.9 623.0,151.2 631.1,152.5 639.2,153.8 647.3,155.1 655.4,156.4 663.5,157.7 671.6,159.0 679.7,160.3 687.8,161.6 695.9,162.9 704.0,164.2"/><text class="ax lab" style="fill:var(--series-5)" x="700.0" y="157.2" text-anchor="end">|A| = 50</text>
+<text class="ax" x="704" y="256" text-anchor="end">EPOCHS T</text><text class="ax" x="62" y="26">ε</text></svg>
+<figcaption class="cap">The CFR bound for one information set with payoffs in [−1, 1]: ε ≤ 2√|A| / √T. A bound, not a run.</figcaption></figure>
+
+<h2 class="band">LAYOUT</h2>
+<figure class="figure"><svg class="graph" viewBox="0 0 700 140" role="img" aria-label="Module dependencies: Types and Simplex feed Game and Regret; Regret feeds Normal and Extensive; Game feeds Extensive; Extensive feeds Example">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="ahd"/></marker></defs><path class="ed" d="M136 30.0 C164 30.0 164 30.0 186 30.0" marker-end="url(#ah)"/><path class="ed" d="M136 102.0 C164 102.0 164 102.0 186 102.0" marker-end="url(#ah)"/><path class="ed" d="M136 102.0 C164 102.0 164 30.0 186 30.0" marker-end="url(#ah)"/><path class="ed" d="M320 102.0 C348 102.0 348 102.0 370 102.0" marker-end="url(#ah)"/><path class="ed" d="M320 30.0 C348 30.0 348 30.0 370 30.0" marker-end="url(#ah)"/><path class="ed" d="M320 102.0 C348 102.0 348 30.0 370 30.0" marker-end="url(#ah)"/><path class="ed" d="M504 30.0 C532 30.0 532 30.0 554 30.0" marker-end="url(#ah)"/><g><rect class="nd" style="fill:var(--panel);stroke:var(--line2)" x="8" y="10" width="128" height="40"/><text class="nt" style="fill:var(--ink)" x="20" y="35">Types</text></g><g><rect class="nd" style="fill:var(--blue-fill);stroke:var(--blue-line)" x="8" y="82" width="128" height="40"/><text class="nt" style="fill:var(--blue-ink)" x="20" y="107">Simplex</text></g><g><rect class="nd" style="fill:var(--green-fill);stroke:var(--green-line)" x="192" y="10" width="128" height="40"/><text class="nt" style="fill:var(--green-ink)" x="204" y="35">Game</text></g><g><rect class="nd" style="fill:var(--violet-fill);stroke:var(--violet-line)" x="192" y="82" width="128" height="40"/><text class="nt" style="fill:var(--violet-ink)" x="204" y="107">Regret</text></g><g><rect class="nd" style="fill:var(--amber-fill);stroke:var(--amber-line)" x="376" y="10" width="128" height="40"/><text class="nt" style="fill:var(--amber-ink)" x="388" y="35">Extensive</text></g><g><rect class="nd" style="fill:var(--teal-fill);stroke:var(--teal-line)" x="376" y="82" width="128" height="40"/><text class="nt" style="fill:var(--teal-ink)" x="388" y="107">Normal</text></g><g><rect class="nd" style="fill:var(--pink-fill);stroke:var(--pink-line)" x="560" y="10" width="128" height="40"/><text class="nt" style="fill:var(--pink-ink)" x="572" y="35">Example</text></g></svg>
+<figcaption class="cap">Modules of src/Mccfr and what each builds on.</figcaption></figure>
+
+<h2 class="band">NOTES</h2>
+<article class="prose" style="padding-top:1rem">
+<p>The assumptions are the usual ones: two players, zero-sum, perfect recall, a finite tree, and payoffs bounded by <code>B</code>. Each is a named hypothesis, <code>Game.Recalls</code> for perfect recall and so on, so a reader can see where it is used.</p>
+<p>The library builds with Mathlib's cache and fails on any linter warning.</p>
+<pre><code>lake exe cache get   # Mathlib's compiled files
+lake build --wfail   # library, linters, axiom check</code></pre>
+<blockquote><p>Exploitability is zero exactly at Nash.</p></blockquote>
+</article>
+
+<h2 class="band">REDUCTION</h2>
+<div class="redex redex-box">
+<div class="rdx-tabs" role="tablist"><button class="rdx-tab on" role="tab">Term</button><button class="rdx-tab" role="tab">Trace</button></div>
+<div style="display:flex;gap:.45rem;flex-wrap:wrap"><span class="rdx-badge k-beta hot">β</span><span class="rdx-badge k-alpha">α</span><span class="rdx-badge k-delta">δ</span><span class="rdx-badge k-zeta">ζ</span></div>
+<code class="term code">(λ<span class="rb h0">x</span>. λ<span class="rb h1">y</span>. <span class="rb h0">x</span>) <span class="mv s1">M</span> <span class="mv s2">N</span>  →β  λ<span class="rb h1">y</span>. <span class="mv s1">M</span></code>
+<div class="rdx-controls"><button class="rdx-btn primary">Step</button><button class="rdx-btn">Run</button><button class="rdx-btn">Reset</button></div>
+</div>
+
+<h2 class="band">WRITING</h2>
+<ol class="roll">
+<li class="roll__item"><a class="roll__link" href="#"><span class="plate" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation" focusable="false">
+  <path class="p-l" d="M60 14 L32 44 M60 14 L88 44
+                       M32 44 L18 74 M32 44 L46 74
+                       M88 44 L74 74 M88 44 L102 74
+                       M18 74 L11 104 M18 74 L25 104
+                       M46 74 L39 104 M46 74 L53 104
+                       M74 74 L67 104 M74 74 L81 104
+                       M102 74 L95 104 M102 74 L109 104"/>
+  <path class="p-h" d="M60 14 L32 44 L46 74 L39 104"/>
+  <circle class="p-f" cx="60" cy="14" r="3.2"/>
+  <circle class="p-f" cx="88" cy="44" r="2.6"/>
+  <circle class="p-f" cx="102" cy="74" r="2.2"/>
+  <circle class="p-d" cx="39" cy="104" r="2.4"/>
+</svg>
+</span><time class="roll__when">2026.12</time><span class="roll__title">No Regrets</span><span class="roll__tag">SOFTWARE</span><span class="roll__meta"><span>2026.12</span><span>SOFTWARE</span></span></a></li>
+<li class="roll__item"><a class="roll__link" href="#"><span class="plate" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation" focusable="false">
+  <g class="p-f">
+    <line x1="20" y1="16" x2="20" y2="104"/><line x1="47" y1="16" x2="47" y2="104"/>
+    <line x1="73" y1="16" x2="73" y2="104"/><line x1="100" y1="16" x2="100" y2="104"/>
+    <line x1="16" y1="20" x2="104" y2="20"/><line x1="16" y1="47" x2="104" y2="47"/>
+    <line x1="16" y1="73" x2="104" y2="73"/><line x1="16" y1="100" x2="104" y2="100"/>
+  </g>
+  <path class="p-h" d="M20 100 L20 73 L47 73 L47 47 L73 47 L73 20 L100 20"/>
+  <circle class="p-d" cx="20" cy="100" r="2.4"/>
+  <circle class="p-d" cx="100" cy="20" r="2.4"/>
+</svg>
+</span><time class="roll__when">2026.11</time><span class="roll__title">Reducible Expressions</span><span class="roll__tag">SOFTWARE</span><span class="roll__meta"><span>2026.11</span><span>SOFTWARE</span></span></a></li>
+</ol>
+
+<h2 class="band">PROJECTS</h2>
+<ol class="roll roll--bare">
+<li class="roll__item"><a class="roll__link" href="#"><span class="plate" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation" focusable="false">
+  <path class="p-l" d="M60 14 L32 44 M60 14 L88 44
+                       M32 44 L18 74 M32 44 L46 74
+                       M88 44 L74 74 M88 44 L102 74
+                       M18 74 L11 104 M18 74 L25 104
+                       M46 74 L39 104 M46 74 L53 104
+                       M74 74 L67 104 M74 74 L81 104
+                       M102 74 L95 104 M102 74 L109 104"/>
+  <path class="p-h" d="M60 14 L32 44 L46 74 L39 104"/>
+  <circle class="p-f" cx="60" cy="14" r="3.2"/>
+  <circle class="p-f" cx="88" cy="44" r="2.6"/>
+  <circle class="p-f" cx="102" cy="74" r="2.2"/>
+  <circle class="p-d" cx="39" cy="104" r="2.4"/>
+</svg>
+</span><span class="roll__title">Robopoker<span class="roll__say">A complete NLHE solver toolkit in Rust, from nanosecond hand evaluation to depth-limited subgame search.</span></span></a></li>
+<li class="roll__item"><a class="roll__link" href="#"><span class="plate" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation" focusable="false">
+  <line class="p-f" x1="14" y1="104" x2="112" y2="104"/>
+  <line class="p-f" x1="14" y1="12" x2="14" y2="104"/>
+  <g class="p-f">
+    <line x1="10" y1="34" x2="14" y2="34"/>
+    <line x1="10" y1="60" x2="14" y2="60"/>
+    <line x1="10" y1="86" x2="14" y2="86"/>
+  </g>
+  <line class="p-l" x1="28" y1="76" x2="28" y2="98"/>
+  <rect class="p-s" x="22.5" y="80" width="11" height="14"/>
+  <line class="p-l" x1="45" y1="58" x2="45" y2="86"/>
+  <rect class="p-l" x="39.5" y="64" width="11" height="16"/>
+  <line class="p-l" x1="62" y1="48" x2="62" y2="74"/>
+  <rect class="p-s" x="56.5" y="54" width="11" height="16"/>
+  <line class="p-l" x1="79" y1="34" x2="79" y2="64"/>
+  <rect class="p-l" x="73.5" y="40" width="11" height="18"/>
+  <line class="p-h" x1="96" y1="24" x2="96" y2="52"/>
+  <rect class="p-h" x="90.5" y="28" width="11" height="18"/>
+</svg>
+</span><span class="roll__title">Navier<span class="roll__say">A Hyperliquid client in Rust, optimized for bare metal.</span></span></a></li>
+</ol>
+</div></main>
+<footer class="foot"><div class="wrap"><span>kelechi rock ukah, 2026</span><a href="#">github.com/krukah</a><a href="#">feed</a></div></footer>
+<script>
+(function(){
+ var F={
+  web2:{u:'Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif',p:'Georgia, Gelasio, "Times New Roman", serif',c:'Menlo, Consolas, "DejaVu Sans Mono", monospace',n:'Verdana · Georgia · Menlo, no web fonts'},
+  plex:{u:'"IBM Plex Mono", ui-monospace, monospace',p:'"IBM Plex Serif", Georgia, serif',c:'"IBM Plex Mono", ui-monospace, monospace',n:'IBM Plex Mono · IBM Plex Serif'},
+  frag:{u:'"Fragment Mono", ui-monospace, monospace',p:'Newsreader, Georgia, serif',c:'"Fragment Mono", ui-monospace, monospace',n:'Fragment Mono (one weight) · Newsreader'},
+  some:{u:'"Sometype Mono", ui-monospace, monospace',p:'Spectral, Georgia, serif',c:'"Sometype Mono", ui-monospace, monospace',n:'Sometype Mono · Spectral'},
+  courier:{u:'"Courier Prime", "Courier New", monospace',p:'"Libre Caslon Text", Georgia, serif',c:'"Courier Prime", "Courier New", monospace',n:'Courier Prime · Libre Caslon Text'},
+  atk:{u:'"Atkinson Hyperlegible Mono", ui-monospace, monospace',p:'Newsreader, Georgia, serif',c:'"Atkinson Hyperlegible Mono", ui-monospace, monospace',n:'Atkinson Hyperlegible Mono · Newsreader'}
+ };
+ var r=document.documentElement,bs=document.querySelectorAll('.spec button');
+ function set(k){var f=F[k];r.style.setProperty('--font-ui',f.u);r.style.setProperty('--font-prose',f.p);r.style.setProperty('--font-code',f.c);
+  bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===k?'true':'false')});
+  document.getElementById('specnote').textContent=f.n;}
+ bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.f)})});
+ document.getElementById('flip').addEventListener('click',function(){
+  r.setAttribute('data-theme',r.getAttribute('data-theme')==='light'?'dark':'light');});
+})();
+</script>
+</body></html>

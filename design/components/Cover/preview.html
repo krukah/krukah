@@ -1,0 +1,37 @@
+<!-- @dsCard height=288 -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+html,body{margin:0;background:var(--bg)}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg)}
+.cv svg{position:absolute;inset:0}
+.hot{fill:var(--hot)} .ink{fill:var(--ink)} .vio{fill:var(--violet)} .grn{fill:var(--green)}
+.ring{fill:none;stroke:var(--line2);stroke-width:1}
+.ring.f{stroke:var(--faint)}
+.ray{fill:none;stroke:var(--hot);stroke-width:1.3}
+.dot{fill:var(--hot)}
+.txt{position:absolute;left:48px;bottom:40px;max-width:440px}
+.name{margin:0;font:400 96px/.92 var(--font-ui);letter-spacing:-.035em;color:var(--ink)}
+.tag{margin:16px 0 0;font:400 13px/1.5 var(--font-ui);letter-spacing:.05em;color:var(--dim)}
+</style></head><body>
+<div class="cv">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: hot 256x176, ink 96x112, violet 160x64, green 96x112: all multiples of space-4 (16px); radius-0
+     arrangement: one tall accent slab bleeding off top-right, three satellites bleeding off the bottom, all right of x=480
+     pattern: a literal motif, the rosette plate: hairline rings (line2, faint dashed) and one hot ray from the slab's corner,
+       because every krukah page is a line drawing with exactly one highlighted path
+     steps: rings at r=48,80,112,144 (space-4 multiples); stroke-hair 1px, stroke-hot 1.3px -->
+<circle class="ring" cx="704" cy="176" r="144"/>
+<circle class="ring f" cx="704" cy="176" r="112" stroke-dasharray="5 4.5"/>
+<circle class="ring f" cx="704" cy="176" r="80" stroke-dasharray="3.5 3.6"/>
+<circle class="ring" cx="704" cy="176" r="48"/>
+<path class="ray" d="M704 176 Q600 160 530 92"/>
+<rect class="hot" x="704" y="0" width="256" height="176"/>
+<rect class="ink" x="608" y="176" width="96" height="112"/>
+<rect class="vio" x="704" y="176" width="160" height="64"/>
+<rect class="grn" x="864" y="176" width="96" height="112"/>
+<circle class="dot" cx="530" cy="92" r="3"/>
+</svg>
+<div class="txt"><h1 class="name">krukah</h1><p class="tag">a line drawing. black stock, grey lines, one warm accent.</p></div>
+</div>
+</body></html>

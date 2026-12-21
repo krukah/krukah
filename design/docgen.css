@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.051/juliamono.css');
+/* krukah — mccfr's API docs in the design system, generated from tokens.json by build.py. */
+:root:root { color-scheme: dark; --header-bg: #000000; --body-bg: #000000; --code-bg: #0a0a0a; --text-color: #f2f2f2; --link-color: #ffe0a0; --def-color: #032827; --theorem-color: #0f2813; --axiom-and-constant-color: #361714; --structure-and-inductive-color: #301d02; --hamburger-bg-color: #0a0a0a; --hamburger-active-color: #000000; --hamburger-border-color: #3d3d3d; --tags-border-color: #3d3d3d; }
+@media (prefers-color-scheme: light) { :root:root { color-scheme: light; --header-bg: #fafafa; --body-bg: #fafafa; --code-bg: #f0f0f0; --text-color: #111111; --link-color: #96590c; --def-color: #d3f5f3; --theorem-color: #def4e0; --axiom-and-constant-color: #fde7e4; --structure-and-inductive-color: #fcead4; --hamburger-bg-color: #f0f0f0; --hamburger-active-color: #fafafa; --hamburger-border-color: #a8a8a8; --tags-border-color: #a8a8a8; } }
+:root:root[data-theme="dark"] { color-scheme: dark; --header-bg: #000000; --body-bg: #000000; --code-bg: #0a0a0a; --text-color: #f2f2f2; --link-color: #ffe0a0; --def-color: #032827; --theorem-color: #0f2813; --axiom-and-constant-color: #361714; --structure-and-inductive-color: #301d02; --hamburger-bg-color: #0a0a0a; --hamburger-active-color: #000000; --hamburger-border-color: #3d3d3d; --tags-border-color: #3d3d3d; }
+:root:root[data-theme="light"] { color-scheme: light; --header-bg: #fafafa; --body-bg: #fafafa; --code-bg: #f0f0f0; --text-color: #111111; --link-color: #96590c; --def-color: #d3f5f3; --theorem-color: #def4e0; --axiom-and-constant-color: #fde7e4; --structure-and-inductive-color: #fcead4; --hamburger-bg-color: #f0f0f0; --hamburger-active-color: #fafafa; --hamburger-border-color: #a8a8a8; --tags-border-color: #a8a8a8; }
+html body, html h1, html h2, html h3, html h4, html h5, html h6 { font-family: "Fragment Mono", ui-monospace, Menlo, monospace; }
+html code, html pre, html .decl, html .fn { font-family: "Fragment Mono", JuliaMono, ui-monospace, Menlo, monospace; }
+html { font-synthesis-weight: none; }
+html body { font-size: 14px; }
+html * { border-radius: 0 !important; }

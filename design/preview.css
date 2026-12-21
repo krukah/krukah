@@ -1,0 +1,48 @@
+/* preview.css: widget controls for the design-system cards only, excerpted from redex.css so the cards
+   render without loading the widgets. Sites load the real redex.css; never ship this file. */
+.redex{display:grid; gap:.75rem; min-width:0; color:var(--rdx-ink); font-family:var(--rdx-text-font); font-size:14px; line-height:1.45}
+.redex *,.redex *::before,.redex *::after{box-sizing:border-box}
+.redex code{font-family:var(--rdx-code-font); font-variant-ligatures:none}
+.redex .k-alpha{--rc:var(--rdx-alpha)} .redex .k-beta{--rc:var(--rdx-beta)} .redex .k-eta{--rc:var(--rdx-eta)}
+.redex .k-delta{--rc:var(--rdx-delta)} .redex .k-zeta{--rc:var(--rdx-zeta)} .redex .k-iota{--rc:var(--rdx-iota)}
+.redex .k-proj{--rc:var(--rdx-proj)}
+.redex .rdx-btn{font:600 .9rem/1 var(--rdx-text-font); padding:.5rem .8rem; border:1px solid var(--rdx-line); border-radius:var(--radius-2); background:var(--rdx-bg); color:var(--rdx-ink); cursor:pointer}
+.redex .rdx-btn:hover:not(:disabled){background:var(--rdx-hover)}
+.redex .rdx-btn.primary{border-color:var(--rdx-accent); color:var(--rdx-accent)}
+.redex .rdx-btn.primary:hover:not(:disabled){background:var(--rdx-accent); color:var(--rdx-bg)}
+.redex .rdx-btn:disabled{opacity:.4; cursor:default}
+.redex .rdx-btn:focus-visible,.redex .rdx-pill:focus-visible{outline:2px solid var(--rdx-accent); outline-offset:2px}
+.redex .rdx-controls{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.redex .rdx-pills{display:flex; flex-wrap:wrap; gap:.4rem}
+.redex .rdx-pill{all:unset; cursor:pointer; padding:.3rem .65rem; border:1px solid var(--rdx-line); border-radius:var(--radius-2); font-size:.9rem}
+.redex .rdx-pill:hover{background:var(--rdx-hover)}
+.redex .rdx-pill.on{border-color:var(--rdx-ink); font-weight:600}
+.redex .rdx-toggle{display:inline-flex; gap:.35rem; align-items:center; font-size:.9rem; cursor:pointer; user-select:none}
+.redex .rdx-toggle input{accent-color:var(--rdx-accent); margin:0}
+.redex .rdx-tabs{display:flex; gap:1.2rem; border-bottom:1px solid var(--rdx-line)}
+.redex .rdx-tab{all:unset; cursor:pointer; padding:.3rem 0; margin-bottom:-1px; font-weight:700; font-size:.95rem; color:var(--rdx-muted); border-bottom:2px solid transparent}
+.redex .rdx-tab.on{color:var(--rdx-ink); border-bottom-color:var(--rdx-accent)}
+.redex .rdx-tab:focus-visible{outline:2px solid var(--rdx-accent); outline-offset:2px}
+.redex .rdx-deck{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:.5rem}
+.redex .rdx-tile{all:unset; box-sizing:border-box; display:grid; row-gap:.15rem; padding:.35rem .35rem .45rem; border:1px solid var(--rdx-line); background:var(--rdx-bg); cursor:pointer}
+.redex .rdx-tile:hover{border-color:var(--rdx-node)}
+.redex .rdx-tile:focus-visible{outline:2px solid var(--rdx-accent); outline-offset:1px}
+.redex .rdx-tile.on{border-color:var(--rc,var(--rdx-accent)); box-shadow:inset 0 0 0 1px var(--rc,var(--rdx-accent))}
+.redex .rdx-tile b{font-size:.88rem; line-height:1.25; margin-top:.2rem}
+.redex .rdx-tile .rdx-sub{font-size:.76rem; line-height:1.25; min-height:2.5em; color:var(--rdx-muted)}
+.redex .rdx-tile code{font-size:.72rem; line-height:1.3; color:var(--rdx-muted); overflow-wrap:anywhere}
+.redex .rdx-tile.on code{color:var(--rdx-ink)}
+.redex .rdx-face{display:grid; place-items:center; aspect-ratio:120/46; background:var(--rdx-sunk); font:700 1.5rem/1 var(--rdx-code-font); color:var(--rc)}
+.redex .rm{display:inline-block; font:700 .62em/1 var(--rdx-code-font); color:var(--rc)}
+.redex .rdx-badge{display:inline-block; font:700 .72rem/1 var(--rdx-code-font); padding:.15em .32em; border-radius:var(--radius-2); border:1px solid var(--rc); background:var(--rdx-bg); color:var(--rc)}
+.redex .rdx-badge.hot{background:var(--rc); color:var(--rdx-bg)}
+.redex .mv{font-style:italic; font-weight:700; padding:0 .28em; border-radius:var(--radius-1); background:var(--slot); box-shadow:inset 0 -1.5px 0 var(--slot-edge)}
+.redex .s1{--slot:var(--mark-1); --slot-edge:var(--mark-1-edge)} .redex .s2{--slot:var(--mark-2); --slot-edge:var(--mark-2-edge)}
+.redex .s3{--slot:var(--mark-3); --slot-edge:var(--mark-3-edge)} .redex .s4{--slot:var(--mark-4); --slot-edge:var(--mark-4-edge)}
+.redex .rb{font-weight:700; font-style:italic; color:var(--hue); padding:0 .1em}
+.redex .h0{--hue:var(--binder-0)} .redex .h1{--hue:var(--binder-1)} .redex .h2{--hue:var(--binder-2)}
+.redex .h3{--hue:var(--binder-3)} .redex .h4{--hue:var(--binder-4)} .redex .h5{--hue:var(--binder-5)}
+.redex .rdx-tip{position:relative; max-width:min(34rem,92%); padding:.5rem .65rem; background:var(--rdx-bg); border:1px solid var(--rdx-ink); box-shadow:var(--shadow-tip); font-size:.85rem}
+.redex .rdx-tip-meta{color:var(--rdx-muted); margin-bottom:.2rem}
+.redex .rdx-tip-meta b{color:var(--rdx-ink)}
+
